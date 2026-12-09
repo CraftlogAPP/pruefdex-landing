@@ -62,6 +62,10 @@ Für Elektro-Handwerk und Prüfdienstleister in Deutschland.
 - [Google Play](https://play.google.com/store/apps/details?id=de.pruefdex.app): Android-App
 - [Dexware](https://dexware.app/): alle Apps von Dexware
 
+## Gratis-Werkzeuge
+
+- [DGUV V3 Prüfprotokoll: gratis online ausfüllen](https://pruefdex.dexware.app/dguv-v3-pruefprotokoll-online.html): DGUV V3 Prüfprotokoll für ortsveränderliche Elektrogeräte gratis online ausfüllen: Sichtprüfung, Messwerte, Ergebnis, nächste Frist, PDF. Ohne Konto.
+
 ## Ratgeber
 
 - [DGUV V3 Prüffristen: Richtwerte als Tabelle](https://pruefdex.dexware.app/ratgeber-dguv-v3-prueffristen.html): DGUV V3 Prüffristen: Richtwert 6 Monate, Baustelle 3; bei Fehlerquote unter 2 % bis 12 (Werkstatt) oder 24 Monate (Büro). Wer die Frist festlegt.

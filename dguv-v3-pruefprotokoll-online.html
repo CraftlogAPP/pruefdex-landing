@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DGUV V3 Prüfprotokoll: gratis online ausfüllen | PrüfDex</title>
+  <meta name="description" content="DGUV V3 Prüfprotokoll für ortsveränderliche Elektrogeräte gratis online ausfüllen: Sichtprüfung, Messwerte, Ergebnis, nächste Frist, PDF. Ohne Konto." />
+  <meta name="robots" content="all" />
+  <meta name="theme-color" content="#0B1220" />
+  <!-- seo:start -->
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png" />
+  <link rel="canonical" href="https://pruefdex.dexware.app/dguv-v3-pruefprotokoll-online.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="PrüfDex" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:title" content="DGUV-V3-Prüfprotokoll online ausfüllen und als PDF speichern" />
+  <meta property="og:description" content="DGUV V3 Prüfprotokoll für ortsveränderliche Elektrogeräte gratis online ausfüllen: Sichtprüfung, Messwerte, Ergebnis, nächste Frist, PDF. Ohne Konto." />
+  <meta property="og:url" content="https://pruefdex.dexware.app/dguv-v3-pruefprotokoll-online.html" />
+  <meta property="og:image" content="https://pruefdex.dexware.app/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DGUV-V3-Prüfprotokoll online ausfüllen und als PDF speichern" />
+  <meta name="twitter:description" content="DGUV V3 Prüfprotokoll für ortsveränderliche Elektrogeräte gratis online ausfüllen: Sichtprüfung, Messwerte, Ergebnis, nächste Frist, PDF. Ohne Konto." />
+  <meta name="twitter:image" content="https://pruefdex.dexware.app/assets/og-image.png" />
+  <!-- seo:end -->
+  <style>
+    :root {
+      --bg: #0B1220; --surface: #131C2E; --surface2: #0F1726; --border: #27334A;
+      --text: #E7ECF3; --muted: #9AA7BD;
+      --blue: #2563EB; --blue2: #5B8DF7; --glow: rgba(37,99,235,.18);
+      --green: #22C55E;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(1100px 620px at 50% -140px, rgba(37,99,235,.22), transparent 65%),
+        radial-gradient(800px 520px at 92% 10%, rgba(91,141,247,.12), transparent 62%),
+        radial-gradient(800px 520px at 8% 60%, rgba(37,99,235,.08), transparent 60%),
+        var(--bg);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 44px 44px;
+      -webkit-mask-image: radial-gradient(900px 620px at 50% 0%, #000 25%, transparent 75%);
+      mask-image: radial-gradient(900px 620px at 50% 0%, #000 25%, transparent 75%);
+    }
+    a { color: #8FB4FF; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+    /* Sticky glass header */
+    .sitehead {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11,18,32,.72);
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .sitehead .wrap { max-width: 1000px; }
+    header { padding: 14px 0; display: flex; align-items: center; gap: 12px; }
+    .logo { width: 38px; height: 38px; border-radius: 10px; overflow: hidden; flex-shrink: 0;
+      box-shadow: 0 6px 18px rgba(8,16,40,.5); }
+    .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand { font-size: 18px; font-weight: 800; letter-spacing: -0.3px; }
+    .nav-spacer { flex: 1; }
+    .nav a { color: var(--muted); font-size: 14px; margin-left: 20px; }
+    .nav a:hover { color: var(--text); text-decoration: none; }
+    @media (max-width: 640px) { .nav a:not(.nav-cta) { display: none; } }
+
+    /* Article */
+    article { padding: 48px 0 8px; }
+    .kicker { color: var(--blue2); font-size: 13px; font-weight: 800; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 12px; }
+    h1 {
+      font-size: clamp(28px, 4.8vw, 42px); font-weight: 850; letter-spacing: -1px; line-height: 1.14;
+      margin-bottom: 18px;
+    }
+    h1 .hl { background: linear-gradient(120deg, #9DC0FF, var(--blue2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .meta { color: var(--muted); font-size: 13.5px; margin-bottom: 8px; border-bottom: 1px solid var(--border); padding-bottom: 22px; }
+    article h2 { font-size: clamp(21px, 3.4vw, 27px); font-weight: 850; letter-spacing: -0.5px; margin: 40px 0 12px; }
+    article h3 { font-size: 18px; font-weight: 750; margin: 26px 0 8px; }
+    article p { color: #D3DBE8; font-size: 16px; margin-bottom: 14px; }
+    article ul, article ol { margin: 0 0 16px 0; padding-left: 4px; list-style: none; }
+    article li { color: #D3DBE8; font-size: 15.5px; padding: 6px 0 6px 26px; position: relative; }
+    article ul li::before { content: "✓"; color: var(--green); position: absolute; left: 0; font-weight: 800; }
+    article ol { counter-reset: step; }
+    article ol li { counter-increment: step; }
+    article ol li::before { content: counter(step); color: var(--blue2); font-weight: 800; position: absolute; left: 0; font-size: 13.5px; top: 8px; }
+    article b, article strong { color: var(--text); font-weight: 700; }
+    .lead { font-size: 18px; color: var(--muted); margin: 22px 0 8px; }
+
+    /* Callout / note box */
+    .note {
+      position: relative; overflow: hidden;
+      background: linear-gradient(180deg, var(--surface), var(--surface2));
+      border: 1px solid var(--border); border-radius: 16px; padding: 18px 20px; margin: 22px 0;
+    }
+    .note::before { content: ''; position: absolute; inset: 0;
+      background: radial-gradient(300px 140px at 100% 0%, var(--glow), transparent 70%); opacity: .8; }
+    .note > * { position: relative; }
+    .note .nh { font-weight: 750; font-size: 15px; margin-bottom: 6px; color: var(--text); }
+    .note p { font-size: 14.5px; margin-bottom: 0; color: var(--muted); }
+
+    /* Table */
+    .tablewrap { overflow-x: auto; margin: 20px 0; border: 1px solid var(--border); border-radius: 16px; }
+    table { width: 100%; border-collapse: collapse; min-width: 460px; }
+    th, td { text-align: left; padding: 13px 16px; font-size: 14.5px; border-bottom: 1px solid var(--border); }
+    th { background: rgba(37,99,235,.10); color: var(--text); font-weight: 750; font-size: 13px; letter-spacing: .3px; }
+    td { color: #D3DBE8; }
+    tr:last-child td { border-bottom: none; }
+    td b { color: var(--blue2); }
+
+    /* FAQ */
+    .faq { margin-top: 8px; }
+    .faq details {
+      background: linear-gradient(180deg, var(--surface), var(--surface2));
+      border: 1px solid var(--border); border-radius: 14px; padding: 4px 20px; margin-bottom: 12px;
+    }
+    .faq summary { cursor: pointer; font-weight: 700; font-size: 16px; padding: 16px 0; list-style: none;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; color: var(--blue2); font-size: 22px; font-weight: 400; flex-shrink: 0; }
+    .faq details[open] summary::after { content: "–"; }
+    .faq details p { color: var(--muted); font-size: 15px; padding: 0 0 18px; margin: 0; }
+
+    /* CTA band */
+    .band { background: linear-gradient(135deg, #1b2c4d, #101a2c); border: 1px solid rgba(91,141,247,.35);
+      border-radius: 22px; padding: 40px 30px; text-align: center; box-shadow: 0 24px 60px rgba(0,0,0,.4); margin: 44px 0 8px; }
+    .band h2 { margin: 0 0 10px; }
+    .band p { color: var(--muted); margin-bottom: 22px; }
+    .btn {
+      display: inline-block; font-size: 15.5px; font-weight: 650; padding: 14px 26px;
+      border-radius: 12px; border: 1px solid transparent; cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--blue2), var(--blue)); color: #fff;
+      box-shadow: 0 10px 30px rgba(37,99,235,.35); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 38px rgba(37,99,235,.45); text-decoration: none; }
+    .nav-cta { color: var(--blue2) !important; font-weight: 700; }
+
+    .disclaimer { color: var(--muted); font-size: 12.5px; margin: 28px 0 0; }
+    .backlink { display: inline-block; margin: 30px 0 0; color: var(--muted); font-size: 14px; }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); margin-top: 40px; padding: 28px 0 48px; }
+    footer .wrap { max-width: 1000px; }
+    .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .foot .muted { color: var(--muted); font-size: 13px; }
+    .foot a { color: var(--muted); font-size: 13px; margin-left: 18px; }
+  
+    /* Werkzeug Prüfprotokoll online (gen-prueftool.js, 09.12.2026) */
+    .pt { color-scheme: dark; --pa: #2563EB; --pa-t: #5B8DF7; --pa-w: #14254A; --pa-auf: #FFFFFF; --pk: #131C2E; --pi: #E7ECF3;
+      --pm: #9AA7BD; --pr: #27334A; --pf: #0F1726; --pf-t: #E7ECF3; --pok: #22C55E; --perr: #F87171; padding-bottom: 10px; }
+    .pt-crumb { font-size: 13px; color: var(--pm); margin: 26px 0 0; font-weight: 600; }
+    .pt-crumb a { color: var(--pa-t); text-decoration: none; }
+    .pt-badge { display: inline-block; margin-top: 18px; font-size: 12.5px; font-weight: 800; letter-spacing: .3px; padding: 6px 13px;
+      border-radius: 99px; background: var(--pa-w); color: var(--pa-t); border: 1px solid var(--pa); }
+    .pt h1 { font-size: clamp(28px, 4.6vw, 42px); font-weight: 900; letter-spacing: -1px; line-height: 1.12; margin: 14px 0; color: var(--pi); }
+    .pt h1 .pt-hl { color: var(--pa-t); }
+    .pt h2 { color: var(--pi); }
+    .pt-lead { font-size: 18px; line-height: 1.6; color: var(--pm); margin: 0 0 10px; }
+    .pt-meta { font-size: 13.5px; color: var(--pm); margin: 0 0 18px; }
+    .pt-wichtig { background: var(--pk); border: 1px solid var(--pr); border-left: 4px solid var(--pa); border-radius: 12px;
+      padding: 12px 16px; font-size: 15px; line-height: 1.55; color: var(--pi); margin: 0 0 6px; }
+    .pt-tool { background: var(--pk); border: 1px solid var(--pr); border-radius: 16px; padding: 20px 20px 16px; margin: 20px 0; }
+    .pt-tool h2 { font-size: 21px; font-weight: 850; letter-spacing: -.3px; margin: 2px 0 14px; line-height: 1.3; }
+    .pt-nr { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-right: 8px; border-radius: 50%;
+      background: var(--pa); color: var(--pa-auf); font-size: 15px; vertical-align: 2px; }
+    .pt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+    .pt-grid.drei { grid-template-columns: 1fr 1fr 1fr; }
+    .pt-grid .voll { grid-column: 1 / -1; }
+    .pt-f { min-width: 0; }
+    .pt-f label { display: block; font-size: 13.5px; font-weight: 700; color: var(--pi); margin-bottom: 5px; line-height: 1.4; }
+    .pt-f label small { font-weight: 500; color: var(--pm); }
+    .pt-f input, .pt-f select, .pt-f textarea { display: block; width: 100%; font: inherit; font-size: 16px; line-height: 1.4; color: var(--pf-t);
+      background: var(--pf); border: 1px solid var(--pr); border-radius: 10px; padding: 10px 12px; min-height: 44px; margin: 0; }
+    .pt-f textarea { min-height: 72px; resize: vertical; }
+    .pt-f input:focus, .pt-f select:focus, .pt-f textarea:focus { outline: 2px solid var(--pa); outline-offset: 1px; border-color: transparent; }
+    .pt-tipp { font-size: 13px; line-height: 1.45; color: var(--pm); margin: 6px 0 0; min-height: 0; }
+    .pt-pk { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 12px; margin: 22px 0 10px; }
+    .pt-pk b { font-size: 16px; color: var(--pi); }
+    .pt-pk span { font-size: 13.5px; color: var(--pm); }
+    .pt-punkt { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 14px; align-items: center;
+      border: 1px solid var(--pr); border-radius: 12px; padding: 10px 12px; margin: 0 0 8px; }
+    .pt-punkt.ist-mangel { border-color: var(--perr); box-shadow: inset 3px 0 0 var(--perr); }
+    .pt-ptext b { display: block; font-size: 15.5px; line-height: 1.35; color: var(--pi); }
+    .pt-ptext span { display: block; font-size: 13px; line-height: 1.45; color: var(--pm); margin-top: 2px; }
+    .pt-seg { display: inline-flex; border: 1px solid var(--pr); border-radius: 10px; overflow: hidden; }
+    .pt-seg label { position: relative; display: block; margin: 0; }
+    .pt-seg input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+    .pt-seg span { display: block; padding: 10px 12px; min-width: 70px; text-align: center; font-size: 14px; font-weight: 750;
+      color: var(--pm); background: var(--pf); cursor: pointer; line-height: 1.3; }
+    .pt-seg label + label span { border-left: 1px solid var(--pr); }
+    .pt-seg input:checked + span.ok { background: #15803D; color: #fff; }
+    .pt-seg input:checked + span.mangel { background: #B91C1C; color: #fff; }
+    .pt-seg input:checked + span.na { background: #64748B; color: #fff; }
+    .pt-seg input:focus-visible + span { outline: 3px solid var(--pa); outline-offset: -3px; }
+    .pt-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 16px; }
+    .pt-btn { font: inherit; font-weight: 750; font-size: 16px; line-height: 1.3; padding: 12px 22px; border-radius: 12px; cursor: pointer;
+      border: 1.5px solid var(--pa); background: var(--pa); color: var(--pa-auf); min-height: 46px; text-decoration: none; display: inline-block; }
+    .pt-btn:hover { filter: brightness(1.05); }
+    .pt-btn.leise { background: transparent; color: var(--pa-t); }
+    .pt-btn.klein { font-size: 14px; padding: 8px 12px; min-height: 38px; border-radius: 10px; background: transparent; color: var(--pa-t); }
+    .pt-btn.warn { background: transparent; color: var(--perr); border-color: var(--perr); }
+    .pt-btn.warn.scharf { background: #B91C1C; color: #fff; border-color: #B91C1C; }
+    .pt-schnell { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .pt-meld { font-size: 14.5px; line-height: 1.5; color: var(--pm); min-height: 1.4em; margin: 10px 0 0; }
+    .pt-meld.ok { color: var(--pok); }
+    .pt-meld.fehler { color: var(--perr); }
+    .pt-meld button { font: inherit; font-weight: 700; color: var(--pa-t); background: none; border: 0; cursor: pointer; text-decoration: underline; padding: 0 4px; }
+    .pt-speicher { font-size: 13px; line-height: 1.5; color: var(--pm); margin: 12px 0 0; }
+    .pt-tool p.pt-txt { font-size: 15px; line-height: 1.55; color: var(--pi); margin: 0; }
+    /* Protokoll (Vorschau = Druck) */
+    .pt-sheet { position: relative; background: #fff; color: #111; border: 1px solid var(--pr); border-radius: 14px; padding: 22px; margin: 22px 0; overflow-x: auto; }
+    .pt-sheet h3 { color: #111; margin: 0 0 4px; font-size: 18px; font-weight: 800; line-height: 1.3; }
+    .pt-sheet .sub { font-size: 13px; color: #444; margin: 0 0 12px; }
+    .pt-sheet .kopf { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; font-size: 13px; margin-bottom: 12px; color: #111; }
+    .pt-sheet .kopf div { border-bottom: 1px solid #999; padding: 6px 0 2px; min-height: 28px; }
+    .pt-sheet .kopf b { color: #333; font-weight: 600; margin-right: 6px; }
+    .pt-sheet table { border-collapse: collapse; width: 100%; min-width: 760px; font-size: 12.5px; line-height: 1.4; margin: 0; }
+    .pt-sheet th, .pt-sheet td { border: 1px solid #777; padding: 6px 5px; text-align: left; vertical-align: top; color: #111; background: #fff; }
+    .pt-sheet th { background: #EEF1F5; font-weight: 700; }
+    .pt-sheet td small { display: block; color: #444; font-size: 11.5px; }
+    .pt-sheet td.leer { color: #555; font-style: italic; text-align: center; height: 46px; }
+    .pt-sheet .weg { width: 36px; text-align: center; }
+    .pt-sheet td.weg button { font: inherit; font-size: 15px; line-height: 1; width: 30px; height: 30px; border-radius: 8px; cursor: pointer;
+      border: 1px solid #bbb; background: #fff; color: #9b1c1c; }
+    .pt-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .pt-sheet .st { font-weight: 700; }
+    .pt-sheet .st0 { color: #15803D; } .pt-sheet .st1 { color: #C2410C; } .pt-sheet .st2 { color: #B91C1C; }
+    .pt-sheet .mg { color: #B91C1C; font-weight: 600; }
+    .pt-sheet .umfang { font-size: 11.5px; line-height: 1.5; color: #333; margin: 10px 0 0; }
+    .pt-sheet .unter { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 30px; font-size: 13px; }
+    .pt-sheet .unter div { border-top: 1px solid #555; padding-top: 4px; color: #333; }
+    .pt-sheet .fuss { font-size: 11.5px; line-height: 1.5; color: #555; margin: 14px 0 0; }
+    /* Inhalt unter dem Werkzeug */
+    .pt-box { background: var(--pk); border: 1px solid var(--pr); border-left: 4px solid var(--pa); border-radius: 12px; padding: 16px 18px; margin: 22px 0; }
+    .pt-box b { display: block; color: var(--pi); margin-bottom: 4px; font-size: 16px; }
+    .pt-box p { font-size: 15px; line-height: 1.6; color: var(--pm); margin: 0; }
+    .pt-liste { background: var(--pk); border: 1px solid var(--pr); border-radius: 14px; padding: 18px 20px 8px; margin: 22px 0; }
+    .pt-liste h2 { font-size: 20px; margin: 0 0 8px; }
+    .pt-liste ul { list-style: none; margin: 0; padding: 0; }
+    .pt-liste li { position: relative; padding: 0 0 10px 26px; font-size: 15.5px; line-height: 1.55; color: var(--pi); margin: 0; }
+    .pt-liste li::before { content: "✓"; position: absolute; left: 2px; top: 0; color: var(--pok); font-weight: 800; }
+    .pt-liste a, .pt-faq a, .pt-box a, .pt-cta a:not(.pt-btn) { color: var(--pa-t); }
+    .pt-faq-h { font-size: clamp(22px, 3.4vw, 28px); font-weight: 900; letter-spacing: -.5px; margin: 36px 0 10px; }
+    .pt-faq details { background: var(--pk); border: 1px solid var(--pr); border-radius: 12px; padding: 2px 18px; margin: 0 0 10px; }
+    .pt-faq summary { cursor: pointer; list-style: none; position: relative; padding: 14px 30px 14px 0; font-weight: 750; font-size: 16px; line-height: 1.4; color: var(--pi); }
+    .pt-faq summary::-webkit-details-marker { display: none; }
+    .pt-faq summary::after { content: "+"; position: absolute; right: 2px; top: 10px; font-size: 22px; font-weight: 400; color: var(--pa-t); }
+    .pt-faq details[open] summary::after { content: "–"; }
+    .pt-faq details p { font-size: 15px; line-height: 1.6; color: var(--pm); margin: 0; padding: 0 0 14px; }
+    .pt-cta { background: var(--pa-w); border: 2px solid var(--pa); border-radius: 18px; padding: 26px 24px; margin: 34px 0 10px; }
+    .pt-cta h2 { font-size: 22px; font-weight: 850; margin: 0 0 8px; }
+    .pt-cta p { font-size: 15.5px; line-height: 1.6; color: var(--pi); margin: 0 0 16px; }
+    .pt-hinweis { font-size: 13px; line-height: 1.55; color: var(--pm); margin: 26px 0 10px; padding-top: 16px; border-top: 1px solid var(--pr); }
+    @media (max-width: 640px) {
+      .pt-grid, .pt-grid.drei { grid-template-columns: 1fr; }
+      .pt-tool { padding: 16px 14px 14px; }
+      .pt-punkt { grid-template-columns: 1fr; }
+      .pt-seg { display: flex; width: 100%; }
+      .pt-seg label { flex: 1 1 0; }
+      .pt-seg span { min-width: 0; padding: 11px 6px; }
+      .pt-sheet { padding: 16px 12px; }
+      .pt-sheet .kopf, .pt-sheet .unter { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: A4 landscape; margin: 12mm; }
+      html, body { background: #fff !important; background-image: none !important; }
+      body::before, body::after { display: none !important; }
+      body > *:not(.pt) { display: none !important; }
+      .pt { max-width: none !important; padding: 0 !important; margin: 0 !important; }
+      .pt > *:not(#protokoll) { display: none !important; }
+      .pt-sheet { border: 0; border-radius: 0; padding: 0; margin: 0; overflow: visible; }
+      .pt-sheet table { min-width: 0; }
+      .pt-sheet .weg { display: none !important; }
+      .pt-sheet thead { display: table-header-group; }
+      .pt-sheet tr { break-inside: avoid; page-break-inside: avoid; }
+      .pt-sheet .unter, .pt-sheet .fuss { break-inside: avoid; }
+      .pt-sheet, .pt-sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+    /* Anpassung an die Vorlage */ .pt-sheet td b { color: inherit; }
+  </style>
+
+  <!-- FAQPage strukturierte Daten -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DGUV-V3-Prüfprotokoll online (PrüfDex)","url":"https://pruefdex.dexware.app/dguv-v3-pruefprotokoll-online.html","description":"DGUV V3 Prüfprotokoll für ortsveränderliche Elektrogeräte gratis online ausfüllen: Sichtprüfung, Messwerte, Ergebnis, nächste Frist, PDF. Ohne Konto.","applicationCategory":"BusinessApplication","operatingSystem":"Browser","inLanguage":"de","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Dexware","url":"https://dexware.app/"},"datePublished":"2026-12-09","dateModified":"2026-12-09"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PrüfDex","item":"https://pruefdex.dexware.app/"},{"@type":"ListItem","position":2,"name":"Ratgeber","item":"https://pruefdex.dexware.app/ratgeber-dguv-v3.html"},{"@type":"ListItem","position":3,"name":"Prüfprotokoll online","item":"https://pruefdex.dexware.app/dguv-v3-pruefprotokoll-online.html"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist das DGUV-V3-Prüfprotokoll wirklich kostenlos?","acceptedAnswer":{"@type":"Answer","text":"Ja. Du brauchst kein Konto und keine Anmeldung, und es gibt keine Werbung. Du trägst deine Geräte ein und speicherst das Protokoll als PDF oder druckst es aus."}},{"@type":"Question","name":"Was muss im DGUV-V3-Prüfprotokoll stehen?","acceptedAnswer":{"@type":"Answer","text":"Die BetrSichV (§ 14 Abs. 7) verlangt mindestens Art und Umfang der Prüfung, das Ergebnis sowie Name und Unterschrift der prüfenden Person. Nachvollziehbar wird das Protokoll mit der Kennung des Geräts, der Prüfgrundlage, dem Ergebnis der Sichtprüfung, den einzelnen Messwerten, dem Gesamtergebnis, dem Prüfdatum und der nächsten Frist. Mehr im Ratgeber DGUV V3."}},{"@type":"Question","name":"Wie oft müssen Elektrogeräte nach DGUV V3 geprüft werden?","acceptedAnswer":{"@type":"Answer","text":"Das legt der Unternehmer in der Gefährdungsbeurteilung fest. Richtwert der DGUV Vorschrift 3: 6 Monate, auf Baustellen 3 Monate. Bei einer Fehlerquote unter 2 % ist eine Verlängerung möglich, höchstens auf 12 Monate (Werkstatt, Baustelle) oder 24 Monate (Büro). Mehr im Ratgeber DGUV V3 Prüffristen."}},{"@type":"Question","name":"Wer darf die DGUV-V3-Prüfung durchführen?","acceptedAnswer":{"@type":"Answer","text":"Eine Elektrofachkraft bzw. eine zur Prüfung befähigte Person nach TRBS 1203, mit geeigneten, kalibrierten Prüfgeräten. Unterwiesene Personen dürfen nur einzelne Handgriffe unter deren Aufsicht übernehmen. Das Werkzeug ersetzt diese Prüfung nicht, es hält nur fest, was festgestellt wurde."}},{"@type":"Question","name":"Welche Grenzwerte gelten bei der Messung?","acceptedAnswer":{"@type":"Answer","text":"Geläufige Richtwerte nach DIN EN 50699 (VDE 0702): Schutzleiterwiderstand bis 5 m Leitung höchstens 0,3 Ω (je weitere 7,5 m + 0,1 Ω, max. 1 Ω), Isolationswiderstand mindestens 1 MΩ bei Schutzklasse I und 2 MΩ bei Schutzklasse II, Schutzleiterstrom höchstens 3,5 mA, Berührungsstrom höchstens 0,5 mA. Maßgeblich ist die Norm für das jeweilige Gerät; die Bewertung übernimmt die Fachkraft."}},{"@type":"Question","name":"Gilt die DGUV V3 auch in Österreich?","acceptedAnswer":{"@type":"Answer","text":"Nein, die DGUV Vorschrift 3 gilt nur in Deutschland. In Österreich gelten eigene Vorschriften, unter anderem die Elektroschutzverordnung 2012 und die OVE-Normen, in der Schweiz unter anderem VUV und Vorgaben der Suva."}},{"@type":"Question","name":"Wo werden meine Einträge gespeichert?","acceptedAnswer":{"@type":"Answer","text":"Nur im Browser auf deinem Gerät, damit sie beim nächsten Besuch noch da sind. An uns oder an andere wird nichts übertragen. Auf einem anderen Gerät oder nach dem Löschen der Browserdaten sind die Einträge nicht mehr da. Speichere das Protokoll deshalb regelmäßig als PDF."}},{"@type":"Question","name":"Kann ich das Protokoll am Handy ausfüllen?","acceptedAnswer":{"@type":"Answer","text":"Ja, die Seite funktioniert am Handy, Tablet und PC. Für das PDF tippst du auf „Als PDF speichern“ und wählst im Druckfenster „Als PDF speichern“. Am iPhone geht das über das Druckfenster und dann „Teilen“."}},{"@type":"Question","name":"Was kann die PrüfDex-App mehr?","acceptedAnswer":{"@type":"Answer","text":"PrüfDex nimmt Sichtprüfung und Messwerte am Handy auf, bewertet jeden Messwert nach Schutzklasse, berechnet die nächste Frist und erzeugt Protokoll und Prüfplakette mit QR-Code je Gerät. Prüfdienstleister trennen ihre Kunden. Bis zu 3 Geräte und 5 Prüfungen sind kostenlos."}}]}</script>
+</head>
+<body>
+  <div class="sitehead">
+    <div class="wrap">
+      <header>
+        <a href="index.html" class="logo"><img src="assets/apps/pruefdex.webp" alt="PrüfDex" width="40" height="40" /></a>
+        <span class="brand">PrüfDex</span>
+        <span class="nav-spacer"></span>
+        <nav aria-label="Hauptmenü" class="nav">
+          <a href="index.html#ablauf">So funktioniert's</a>
+          <a href="index.html#preise">Preise</a>
+          <a href="ratgeber-dguv-v3.html" class="nav-cta">Ratgeber</a>
+        </nav>
+      </header>
+    </div>
+  </div>
+
+  <main class="wrap pt">
+      <p class="pt-crumb"><a href="index.html">Start</a> › <a href="ratgeber-dguv-v3.html">Ratgeber</a> › Prüfprotokoll online</p>
+      <span class="pt-badge">Kostenloses Werkzeug · ohne Anmeldung</span>
+      <h1>DGUV V3 Prüfprotokoll für Elektrogeräte <span class="pt-hl">online ausfüllen</span></h1>
+      <p class="pt-lead">Gerät für Gerät Sichtprüfung, Messungen und Funktionsprüfung abhaken und die Messwerte eintragen: Unten entsteht dein Prüfprotokoll für ortsveränderliche elektrische Geräte, das du als PDF speicherst oder druckst. Kostenlos und ohne Konto. Deine Einträge bleiben auf deinem Gerät.</p>
+      <p class="pt-meta">Kostenlos · Ohne Anmeldung · Für Elektrofachkräfte, Elektrobetriebe und Prüfdienstleister</p>
+      <p class="pt-wichtig"><strong>Wichtig:</strong> Das Werkzeug hilft dir, das Ergebnis sauber festzuhalten. Messen und bewerten muss eine <strong>Elektrofachkraft</strong> bzw. zur Prüfung befähigte Person mit kalibriertem Prüfgerät; das Protokoll ersetzt diese Prüfung nicht. Die DGUV Vorschrift&nbsp;3 gilt nur in Deutschland.</p>
+
+      <section class="pt-tool" id="t-kopf" aria-labelledby="h-kopf">
+        <h2 id="h-kopf"><span class="pt-nr">1</span>Betrieb und Standort</h2>
+        <div class="pt-grid">
+          <div class="pt-f"><label for="k-betrieb">Betrieb / Firma</label><input id="k-betrieb" type="text" data-k="betrieb" maxlength="100" placeholder="z. B. Muster Elektro GmbH" /></div>
+          <div class="pt-f"><label for="k-verantwortlich">Auftraggeber / Verantwortlich <small>(optional)</small></label><input id="k-verantwortlich" type="text" data-k="verantwortlich" maxlength="100" placeholder="z. B. Muster Büro GmbH, Haustechnik" /></div>
+          <div class="pt-f voll"><label for="k-standort">Standort</label><input id="k-standort" type="text" data-k="standort" maxlength="140" placeholder="z. B. Büro 2. OG, Hauptstraße 5, 50667 Köln" /></div>
+        </div>
+      </section>
+
+      <form class="pt-tool" id="t-eintrag" autocomplete="off" novalidate>
+        <h2><span class="pt-nr">2</span>Gerät prüfen</h2>
+        <div class="pt-grid">
+          <div class="pt-f"><label for="e-datum">Datum</label><input id="e-datum" type="date" required /></div>
+          <div class="pt-f"><label for="e-gegenstand">Gerät / Inventarnummer</label><input id="e-gegenstand" type="text" maxlength="80" placeholder="z. B. Bohrmaschine Nr. 017" required /></div>
+          <div class="pt-f"><label for="e-art">Art der Prüfung</label><select id="e-art" required><option value="">Bitte wählen</option><option value="Wiederholungsprüfung (VDE 0702)">Wiederholungsprüfung (VDE 0702)</option><option value="Prüfung nach Reparatur (VDE 0701)">Prüfung nach Reparatur (VDE 0701)</option></select></div>
+          <div class="pt-f"><label for="e-typ">Schutzklasse <small>(optional)</small></label><select id="e-typ"><option value="">– keine Angabe –</option><option value="Schutzklasse I">Schutzklasse I</option><option value="Schutzklasse II">Schutzklasse II</option><option value="Schutzklasse III">Schutzklasse III</option></select></div>
+          <div class="pt-f"><label for="e-typ2">Einsatzumgebung <small>(optional)</small></label><select id="e-typ2"><option value="">– keine Angabe –</option><option value="Büro">Büro</option><option value="Werkstatt / Fertigung">Werkstatt / Fertigung</option><option value="Baustelle">Baustelle</option></select></div>
+          <div class="pt-f"><label for="e-ort">Messwerte <small>(optional)</small></label><input id="e-ort" type="text" maxlength="80" placeholder="z. B. Schutzleiter 0,12 Ω · Isolation 250 MΩ · Ableitstrom 0,4 mA" /></div>
+        </div>
+        <div class="pt-pk"><b>Prüfpunkte</b><span id="e-zaehler">alle in Ordnung</span></div>
+        <div id="e-punkte">
+          <div class="pt-punkt" id="pp-gehaeuse" role="radiogroup" aria-labelledby="pl-gehaeuse">
+            <div class="pt-ptext"><b id="pl-gehaeuse">1. Gehäuse unbeschädigt</b><span>Keine Risse, losen Teile oder Feuchtigkeit?</span></div>
+            <div class="pt-seg">
+              <label><input type="radio" name="pp-gehaeuse" value="ok" checked /><span class="ok">i. O.</span></label>
+              <label><input type="radio" name="pp-gehaeuse" value="mangel" /><span class="mangel">Mangel</span></label>
+              <label><input type="radio" name="pp-gehaeuse" value="na" /><span class="na">entfällt</span></label>
+            </div>
+          </div>
+          <div class="pt-punkt" id="pp-leitung" role="radiogroup" aria-labelledby="pl-leitung">
+            <div class="pt-ptext"><b id="pl-leitung">2. Anschlussleitung / Kabel unbeschädigt</b><span>Keine Knickstellen, beschädigte Isolierung oder unzulässigen Reparaturen?</span></div>
+            <div class="pt-seg">
+              <label><input type="radio" name="pp-leitung" value="ok" checked /><span class="ok">i. O.</span></label>
+              <label><input type="radio" name="pp-leitung" value="mangel" /><span class="mangel">Mangel</span></label>
+              <label><input type="radio" name="pp-leitung" value="na" /><span class="na">entfällt</span></label>
+            </div>
+          </div>
+          <div class="pt-punkt" id="pp-stecker" role="radiogroup" aria-labelledby="pl-stecker">
+            <div class="pt-ptext"><b id="pl-stecker">3. Stecker unbeschädigt</b><span>Stecker ohne Bruch und ohne Brandspuren?</span></div>
+            <div class="pt-seg">
+              <label><input type="radio" name="pp-stecker" value="ok" checked /><span class="ok">i. O.</span></label>
+              <label><input type="radio" name="pp-stecker" value="mangel" /><span class="mangel">Mangel</span></label>
+              <label><input type="radio" name="pp-stecker" value="na" /><span class="na">entfällt</span></label>
+            </div>
+          </div>
+          <div class="pt-punkt" id="pp-zugentlastung" role="radiogroup" aria-labelledby="pl-zugentlastung">
+            <div class="pt-ptext"><b id="pl-zugentlastung">4. Zugentlastung wirksam</b><span>Leitung sitzt fest, Zug an der Leitung geht nicht auf die Anschlüsse?</span></div>
+            <div class="pt-seg">
+              <label><input type="radio" name="pp-zugentlastung" value="ok" checked /><span class="ok">i. O.</span></label>
+              <label><input type="radio" name="pp-zugentlastung" value="mangel" /><span class="mangel">Mangel</span></label>
+              <label><input type="radio" name="pp-zugentlastung" value="na" /><span class="na">entfällt</span></label>
+            </div>
+          </div>
+          <div class="pt-punkt" id="pp-knickschutz" role="radiogroup" aria-labelledby="pl-knickschutz">
+            <div class="pt-ptext"><b id="pl-knickschutz">5. Knickschutz vorhanden</b><span>Knickschutz an der Leitungseinführung vorhanden und unbeschädigt?</span></div>
+            <div class="pt-seg">
+              <label><input type="radio" name="pp-knickschutz" value="ok" checked /><span class="ok">i. O.</span></label>
+              <label><input type="radio" name="pp-knickschutz" value="mangel" /><span class="mangel">Mangel</span></label>
+              <label><input type="radio" name="pp-knickschutz" value="na" /><span class="na">entfällt</span></label>
+            </div>
+          </div>
+          <div class="pt-punkt" id="pp-schalter" role="radiogroup" aria-labelledby="pl-schalter">
+            <div class="pt-ptext"><b id="pl-schalter">6. Schalter / Bedienelemente funktionsfähig</b><span>Schalter und Bedienelemente unbeschädigt und gangbar?</span></div>
+            <div class="pt-seg">
+              <label><input type="radio" name="pp-schalter" value="ok" checked /><span class="ok">i. O.</span></label>
+              <label><input type="radio" name="pp-schalter" value="mangel" /><span class="mangel">Mangel</span></label>
+              <label><input type="radio" name="pp-schalter" value="na" /><span class="na">entfällt</span></label>
+            </div>
+          </div>
+          <div class="pt-punkt" id="pp-lueftung" role="radiogroup" aria-labelledby="pl-lueftung">
+            <div class="pt-ptext"><b id="pl-lueftung">7. Lüftungsöffnungen frei</b><span>Lüftungsöffnungen nicht verdeckt oder verstopft?</span></div>
+            <div class="pt-seg">
+              <label><input type="radio" name="pp-lueftung" value="ok" checked /><span class="ok">i. O.</span></label>
+              <label><input type="radio" name="pp-lueftung" value="mangel" /><span class="mangel">Mangel</span></label>
+              <label><input type="radio" name="pp-lueftung" value="na" /><span class="na">entfällt</span></label>
+            </div>
+          </div>
+          <div class="pt-punkt" id="pp-ueberhitzung" role="radiogroup" aria-labelledby="pl-ueberhitzung">
+            <div class="pt-ptext"><b id="pl-ueberhitzung">8. Keine Überhitzungs- / Brandspuren</b><span>Keine Verfärbungen, Schmorstellen oder Brandspuren?</span></div>
+            <div class="pt-seg">
+              <label><input type="radio" name="pp-ueberhitzung" value="ok" checked /><span class="ok">i. O.</span></label>
+              <label><input type="radio" name="pp-ueberhitzung" value="mangel" /><span class="mangel">Mangel</span></label>
+              <label><input type="radio" name="pp-ueberhitzung" value="na" /><span class="na">entfällt</span></label>
+            </div>
+          </div>
+          <div class="pt-punkt" id="pp-kennzeichnung" role="radiogroup" aria-labelledby="pl-kennzeichnung">
+            <div class="pt-ptext"><b id="pl-kennzeichnung">9. Kennzeichnung / Aufschriften lesbar</b><span>Typenschild, Schutzklasse und Aufschriften lesbar?</span></div>
+            <div class="pt-seg">
+              <label><input type="radio" name="pp-kennzeichnung" value="ok" checked /><span class="ok">i. O.</span></label>
+              <label><input type="radio" name="pp-kennzeichnung" value="mangel" /><span class="mangel">Mangel</span></label>
+              <label><input type="radio" name="pp-kennzeichnung" value="na" /><span class="na">entfällt</span></label>
+            </div>
+          </div>
+          <div class="pt-punkt" id="pp-rpe" role="radiogroup" aria-labelledby="pl-rpe">
+            <div class="pt-ptext"><b id="pl-rpe">10. Schutzleiterwiderstand (nur Schutzklasse I)</b><span>≤ 0,3 Ω bis 5 m Leitung, je weitere 7,5 m + 0,1 Ω (max. 1 Ω). Bei Schutzklasse II und III „entfällt“.</span></div>
+            <div class="pt-seg">
+              <label><input type="radio" name="pp-rpe" value="ok" checked /><span class="ok">i. O.</span></label>
+              <label><input type="radio" name="pp-rpe" value="mangel" /><span class="mangel">Mangel</span></label>
+              <label><input type="radio" name="pp-rpe" value="na" /><span class="na">entfällt</span></label>
+            </div>
+          </div>
+          <div class="pt-punkt" id="pp-riso" role="radiogroup" aria-labelledby="pl-riso">
+            <div class="pt-ptext"><b id="pl-riso">11. Isolationswiderstand</b><span>≥ 1,0 MΩ (SK I) · ≥ 2,0 MΩ (SK II) · ≥ 0,25 MΩ (SK III).</span></div>
+            <div class="pt-seg">
+              <label><input type="radio" name="pp-riso" value="ok" checked /><span class="ok">i. O.</span></label>
+              <label><input type="radio" name="pp-riso" value="mangel" /><span class="mangel">Mangel</span></label>
+              <label><input type="radio" name="pp-riso" value="na" /><span class="na">entfällt</span></label>
+            </div>
+          </div>
+          <div class="pt-punkt" id="pp-ableit" role="radiogroup" aria-labelledby="pl-ableit">
+            <div class="pt-ptext"><b id="pl-ableit">12. Schutzleiter-, Ersatzableit- bzw. Berührungsstrom</b><span>Schutzleiterstrom ≤ 3,5 mA (SK I) · Berührungsstrom ≤ 0,5 mA (SK II). Bei Schutzklasse III „entfällt“.</span></div>
+            <div class="pt-seg">
+              <label><input type="radio" name="pp-ableit" value="ok" checked /><span class="ok">i. O.</span></label>
+              <label><input type="radio" name="pp-ableit" value="mangel" /><span class="mangel">Mangel</span></label>
+              <label><input type="radio" name="pp-ableit" value="na" /><span class="na">entfällt</span></label>
+            </div>
+          </div>
+          <div class="pt-punkt" id="pp-funktion" role="radiogroup" aria-labelledby="pl-funktion">
+            <div class="pt-ptext"><b id="pl-funktion">13. Funktionsprüfung</b><span>Gerät funktioniert bestimmungsgemäß, Schutzeinrichtungen wie Schalter arbeiten korrekt?</span></div>
+            <div class="pt-seg">
+              <label><input type="radio" name="pp-funktion" value="ok" checked /><span class="ok">i. O.</span></label>
+              <label><input type="radio" name="pp-funktion" value="mangel" /><span class="mangel">Mangel</span></label>
+              <label><input type="radio" name="pp-funktion" value="na" /><span class="na">entfällt</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="pt-bar" style="margin-top:6px"><button class="pt-btn klein" type="button" id="e-alle-ok">Alle Punkte auf i. O. setzen</button></div>
+        <div class="pt-grid" style="margin-top:16px">
+          <div class="pt-f voll"><label for="e-mangel">Mängel / Bemerkung <small>(Pflicht bei „Mangel“)</small></label><textarea id="e-mangel" maxlength="400" rows="3" placeholder="Was genau stimmt nicht? Wo?"></textarea></div>
+          <div class="pt-f"><label for="e-stufe">Einstufung</label><select id="e-stufe"><option value="">Kein Mangel</option><option value="0">Nicht bestanden</option></select><p class="pt-tipp" id="e-stufe-tipp" aria-live="polite"></p></div>
+          <div class="pt-f"><label for="e-massnahme">Maßnahme <small>(optional)</small></label><input id="e-massnahme" type="text" maxlength="160" placeholder="z. B. Kunde informiert, Reparatur beauftragt" /></div>
+          <div class="pt-f"><label for="e-naechste">Nächste Prüfung <small>(optional)</small></label><input id="e-naechste" type="date" /><div class="pt-schnell"><button class="pt-btn klein" type="button" data-tage="0" data-monate="3">in 3 Monaten</button><button class="pt-btn klein" type="button" data-tage="0" data-monate="6">in 6 Monaten</button><button class="pt-btn klein" type="button" data-tage="0" data-monate="12">in 12 Monaten</button><button class="pt-btn klein" type="button" data-tage="0" data-monate="24">in 24 Monaten</button></div></div>
+          <div class="pt-f"><label for="e-name">Geprüft von</label><input id="e-name" type="text" maxlength="60" autocomplete="name" placeholder="Vor- und Nachname" required /></div>
+        </div>
+        <div class="pt-bar">
+          <button class="pt-btn" type="submit">Gerät ins Protokoll</button>
+        </div>
+        <p class="pt-meld" id="e-meld" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="pt-tool" id="t-aktionen">
+        <h2><span class="pt-nr">3</span>Speichern</h2>
+        <p class="pt-txt">Unten siehst du dein Protokoll. Speichere es regelmäßig als PDF: Das ist deine Sicherung, falls die Browserdaten gelöscht werden.</p>
+        <div class="pt-bar">
+          <button class="pt-btn" type="button" id="a-pdf">Als PDF speichern / drucken</button>
+          <button class="pt-btn leise" type="button" id="a-csv">Als Tabelle (CSV, Excel)</button>
+          <button class="pt-btn warn" type="button" id="a-leeren">Alle Einträge löschen</button>
+        </div>
+        <p class="pt-meld" id="a-meld" role="status" aria-live="polite"></p>
+        <p class="pt-speicher" id="a-speicher">Deine Einträge speichert nur dein Browser auf diesem Gerät. Es wird nichts an uns übertragen.</p>
+      </div>
+
+      <div class="pt-sheet" id="protokoll">
+        <h3>Prüfprotokoll ortsveränderliche elektrische Geräte (DGUV Vorschrift 3)</h3>
+        <p class="sub" id="p-sub">Stand</p>
+        <div class="kopf">
+          <div><b>Betrieb / Firma:</b><span id="p-betrieb"></span></div>
+          <div><b>Auftraggeber / Verantwortlich:</b><span id="p-verantwortlich"></span></div>
+          <div><b>Standort:</b><span id="p-standort"></span></div>
+        </div>
+        <table>
+          <thead>
+            <tr><th scope="col">Datum</th><th scope="col">Gerät</th><th scope="col">Art der Prüfung</th><th scope="col">Prüfpunkte</th><th scope="col">Mängel, Einstufung, Maßnahme</th><th scope="col">Nächste Prüfung</th><th scope="col">Geprüft von</th><th scope="col" class="weg"><span class="pt-vh">Löschen</span></th></tr>
+          </thead>
+          <tbody id="p-zeilen">
+            <tr><td class="leer" colspan="8">Noch kein Gerät eingetragen. Prüf oben das erste.</td></tr>
+          </tbody>
+        </table>
+        <p class="umfang"><b>Prüfumfang je Eintrag:</b> Sichtprüfung und Messungen wie in der PrüfDex-App, angelehnt an DIN EN 50699 (VDE 0702) und DIN EN 50678 (VDE 0701): 1&nbsp;Gehäuse unbeschädigt · 2&nbsp;Anschlussleitung / Kabel unbeschädigt · 3&nbsp;Stecker unbeschädigt · 4&nbsp;Zugentlastung wirksam · 5&nbsp;Knickschutz vorhanden · 6&nbsp;Schalter / Bedienelemente funktionsfähig · 7&nbsp;Lüftungsöffnungen frei · 8&nbsp;Keine Überhitzungs- / Brandspuren · 9&nbsp;Kennzeichnung / Aufschriften lesbar · 10&nbsp;Schutzleiterwiderstand (nur Schutzklasse I) · 11&nbsp;Isolationswiderstand · 12&nbsp;Schutzleiter-, Ersatzableit- bzw. Berührungsstrom · 13&nbsp;Funktionsprüfung. i.&nbsp;O. = in Ordnung.</p>
+        <div class="unter">
+          <div>Datum, Unterschrift der Elektrofachkraft</div>
+          <div>Gesehen: Datum, Unterschrift Auftraggeber / Unternehmer</div>
+        </div>
+        <p class="fuss">Erstellt mit dem kostenlosen Prüfprotokoll von PrüfDex (pruefdex.dexware.app). Alle Angaben wurden von Hand eingetragen. Ersetzt nicht die Prüfung durch eine Elektrofachkraft.</p>
+      </div>
+
+      <div class="pt-box">
+        <b>Was ein Protokoll zum Selbstausfüllen nicht kann</b>
+        <p>Datum, Gerät, Messwerte und Ergebnis trägst du hier selbst ein, genau wie auf einem Vordruck aus Papier. Die Messwerte vergleicht hier niemand mit den Grenzwerten. In der PrüfDex-App wird jeder Messwert nach Schutzklasse bewertet, die nächste Frist berechnet und Protokoll und Prüfplakette mit QR-Code erzeugt.</p>
+      </div>
+
+      <div class="pt-liste">
+        <h2>So hat dein Protokoll den meisten Wert</h2>
+        <ul>
+          <li>Jedes Gerät eindeutig kennzeichnen, z. B. mit Inventarnummer, und den Standort mit eintragen.</li>
+          <li>Erst die Sichtprüfung: Ein Gerät mit sichtbarem Defekt fällt sofort durch und wird nicht weitergemessen.</li>
+          <li>Die Grenzwerte in den Hinweisen sind Orientierungsgrößen nach DIN EN 50699 (VDE 0702). Maßgeblich ist die Norm für das jeweilige Gerät; Heizgeräte mit hoher Leistung haben zum Beispiel abweichende Grenzwerte.</li>
+          <li>Die Prüffrist legt der Unternehmer in der Gefährdungsbeurteilung fest. Richtwert: 6 Monate, auf Baustellen 3 Monate; bei einer Fehlerquote unter 2 % höchstens 12 Monate (Werkstatt, Baustelle) bzw. 24 Monate (Büro).</li>
+          <li>Ablauf und Pflichtangaben stehen im <a href="ratgeber-dguv-v3.html">Ratgeber DGUV V3</a>, die Fristen je Umgebung im <a href="ratgeber-dguv-v3-prueffristen.html">Ratgeber DGUV V3 Prüffristen</a>.</li>
+        </ul>
+      </div>
+
+      <h2 class="pt-faq-h" id="faq">Häufige Fragen</h2>
+      <div class="pt-faq">
+        <details>
+          <summary>Ist das DGUV-V3-Prüfprotokoll wirklich kostenlos?</summary>
+          <p>Ja. Du brauchst kein Konto und keine Anmeldung, und es gibt keine Werbung. Du trägst deine Geräte ein und speicherst das Protokoll als PDF oder druckst es aus.</p>
+        </details>
+        <details>
+          <summary>Was muss im DGUV-V3-Prüfprotokoll stehen?</summary>
+          <p>Die BetrSichV (§ 14 Abs. 7) verlangt mindestens Art und Umfang der Prüfung, das Ergebnis sowie Name und Unterschrift der prüfenden Person. Nachvollziehbar wird das Protokoll mit der Kennung des Geräts, der Prüfgrundlage, dem Ergebnis der Sichtprüfung, den einzelnen Messwerten, dem Gesamtergebnis, dem Prüfdatum und der nächsten Frist. Mehr im <a href="ratgeber-dguv-v3.html">Ratgeber DGUV V3</a>.</p>
+        </details>
+        <details>
+          <summary>Wie oft müssen Elektrogeräte nach DGUV V3 geprüft werden?</summary>
+          <p>Das legt der Unternehmer in der Gefährdungsbeurteilung fest. Richtwert der DGUV Vorschrift 3: 6 Monate, auf Baustellen 3 Monate. Bei einer Fehlerquote unter 2 % ist eine Verlängerung möglich, höchstens auf 12 Monate (Werkstatt, Baustelle) oder 24 Monate (Büro). Mehr im <a href="ratgeber-dguv-v3-prueffristen.html">Ratgeber DGUV V3 Prüffristen</a>.</p>
+        </details>
+        <details>
+          <summary>Wer darf die DGUV-V3-Prüfung durchführen?</summary>
+          <p>Eine Elektrofachkraft bzw. eine zur Prüfung befähigte Person nach TRBS 1203, mit geeigneten, kalibrierten Prüfgeräten. Unterwiesene Personen dürfen nur einzelne Handgriffe unter deren Aufsicht übernehmen. Das Werkzeug ersetzt diese Prüfung nicht, es hält nur fest, was festgestellt wurde.</p>
+        </details>
+        <details>
+          <summary>Welche Grenzwerte gelten bei der Messung?</summary>
+          <p>Geläufige Richtwerte nach DIN EN 50699 (VDE 0702): Schutzleiterwiderstand bis 5 m Leitung höchstens 0,3 Ω (je weitere 7,5 m + 0,1 Ω, max. 1 Ω), Isolationswiderstand mindestens 1 MΩ bei Schutzklasse I und 2 MΩ bei Schutzklasse II, Schutzleiterstrom höchstens 3,5 mA, Berührungsstrom höchstens 0,5 mA. Maßgeblich ist die Norm für das jeweilige Gerät; die Bewertung übernimmt die Fachkraft.</p>
+        </details>
+        <details>
+          <summary>Gilt die DGUV V3 auch in Österreich?</summary>
+          <p>Nein, die DGUV Vorschrift 3 gilt nur in Deutschland. In Österreich gelten eigene Vorschriften, unter anderem die Elektroschutzverordnung 2012 und die OVE-Normen, in der Schweiz unter anderem VUV und Vorgaben der Suva.</p>
+        </details>
+        <details>
+          <summary>Wo werden meine Einträge gespeichert?</summary>
+          <p>Nur im Browser auf deinem Gerät, damit sie beim nächsten Besuch noch da sind. An uns oder an andere wird nichts übertragen. Auf einem anderen Gerät oder nach dem Löschen der Browserdaten sind die Einträge nicht mehr da. Speichere das Protokoll deshalb regelmäßig als PDF.</p>
+        </details>
+        <details>
+          <summary>Kann ich das Protokoll am Handy ausfüllen?</summary>
+          <p>Ja, die Seite funktioniert am Handy, Tablet und PC. Für das PDF tippst du auf „Als PDF speichern“ und wählst im Druckfenster „Als PDF speichern“. Am iPhone geht das über das Druckfenster und dann „Teilen“.</p>
+        </details>
+        <details>
+          <summary>Was kann die PrüfDex-App mehr?</summary>
+          <p>PrüfDex nimmt Sichtprüfung und Messwerte am Handy auf, bewertet jeden Messwert nach Schutzklasse, berechnet die nächste Frist und erzeugt Protokoll und Prüfplakette mit QR-Code je Gerät. Prüfdienstleister trennen ihre Kunden. Bis zu 3 Geräte und 5 Prüfungen sind kostenlos.</p>
+        </details>
+      </div>
+
+      <div class="pt-cta">
+        <h2>Lieber direkt am Gerät dokumentieren?</h2>
+        <p>PrüfDex bewertet jeden Messwert nach Schutzklasse, berechnet die nächste Frist und erzeugt die Prüfplakette mit QR-Code. Bis zu 3 Geräte sind kostenlos. Am iPhone läuft PrüfDex <a href="index.html#iphone">im Browser</a>.</p>
+        <a class="pt-btn" href="https://play.google.com/store/apps/details?id=de.pruefdex.app&amp;referrer=utm_source%3Dpruefdex-ratgeber%26utm_medium%3Dweb%26utm_campaign%3Ddguv-v3-pruefprotokoll-online">PrüfDex im Play Store →</a>
+      </div>
+
+      <p class="pt-hinweis">Hinweis: Dieses Werkzeug und die Informationen sind allgemein gehalten. Sie ersetzen weder die Prüfung durch eine Elektrofachkraft noch eine Rechtsberatung. Maßgeblich sind DGUV Vorschrift 3, DIN EN 50699 (VDE 0702), DIN EN 50678 (VDE 0701), die Angaben des Herstellers und die Gefährdungsbeurteilung. Die DGUV Vorschrift 3 gilt nur in Deutschland.</p>
+    </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span class="muted">© 2026 PrüfDex</span>
+      <span>
+        <a href="ratgeber-dguv-v3.html">Ratgeber</a>
+        <a href="ratgeber-e-check-dguv-v3.html">E-Check oder DGUV V3</a>
+        <a href="ratgeber-dguv-v3-prueffristen.html">DGUV V3 Prüffristen</a>
+        <a href="dguv-v3-pruefprotokoll-online.html">Prüfprotokoll online</a>
+        <a href="impressum.html">Impressum</a>
+        <a href="agb.html">AGB</a>
+        <a href="datenschutz.html">Datenschutz</a>
+        <a href="konto-loeschung.html">Konto löschen</a>
+        <a href="mailto:support@dexware.app">Kontakt</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+      var C = {"key":"pruefdex.pruefprotokoll.v1","kopf":[["betrieb","Betrieb / Firma"],["verantwortlich","Auftraggeber / Verantwortlich"],["standort","Standort"]],"punkte":[["gehaeuse","Gehäuse unbeschädigt"],["leitung","Anschlussleitung / Kabel unbeschädigt"],["stecker","Stecker unbeschädigt"],["zugentlastung","Zugentlastung wirksam"],["knickschutz","Knickschutz vorhanden"],["schalter","Schalter / Bedienelemente funktionsfähig"],["lueftung","Lüftungsöffnungen frei"],["ueberhitzung","Keine Überhitzungs- / Brandspuren"],["kennzeichnung","Kennzeichnung / Aufschriften lesbar"],["rpe","Schutzleiterwiderstand (nur Schutzklasse I)"],["riso","Isolationswiderstand"],["ableit","Schutzleiter-, Ersatzableit- bzw. Berührungsstrom"],["funktion","Funktionsprüfung"]],"stufen":[["Nicht bestanden","Sichtbarer Defekt oder Grenzwert nicht eingehalten. Ein Gerät mit sichtbarem Defekt fällt sofort durch und wird nicht weitergemessen. Nach einer Reparatur folgt die Prüfung nach DIN EN 50678 (VDE 0701)."]],"gegenstand":{"label":"Gerät / Inventarnummer","pflicht":true},"typ":"Schutzklasse","typ2":"Einsatzumgebung","ort":"Messwerte","naechste":"Nächste Prüfung","pruefer":"Geprüft von","nomen":"Gerät","leer":"Noch kein Gerät eingetragen. Prüf oben das erste.","datei":"DGUV-V3-Pruefprotokoll","farbe":[2]};
+      var $ = function (id) { return document.getElementById(id); };
+      var speicherOk = true;
+      var stand = { kopf: {}, eintraege: [], name: '', art: '' };
+      try {
+        var roh = window.localStorage.getItem(C.key);
+        if (roh) {
+          var s = JSON.parse(roh);
+          if (s && typeof s === 'object') {
+            stand.kopf = s.kopf && typeof s.kopf === 'object' ? s.kopf : {};
+            stand.eintraege = Array.isArray(s.eintraege) ? s.eintraege.filter(function (e) { return e && typeof e === 'object' && e.pp && typeof e.pp === 'object'; }) : [];
+            stand.name = typeof s.name === 'string' ? s.name : '';
+            stand.art = typeof s.art === 'string' ? s.art : '';
+          }
+        }
+      } catch (e) { speicherOk = false; }
+      function sichern() {
+        if (!speicherOk) return;
+        try { window.localStorage.setItem(C.key, JSON.stringify(stand)); } catch (e) { speicherOk = false; speicherHinweis(); }
+      }
+      function speicherHinweis() {
+        if (speicherOk) return;
+        var p = $('a-speicher');
+        p.textContent = 'Dein Browser lässt gerade kein Speichern zu (z. B. privates Fenster). Sichere das Protokoll vor dem Schließen als PDF.';
+        p.style.color = 'var(--perr)';
+      }
+      function zwei(n) { return (n < 10 ? '0' : '') + n; }
+      // Datum immer aus der Ortszeit bilden (nie toISOString: das wäre UTC und nachts der falsche Tag)
+      function isoAus(d) { return d.getFullYear() + '-' + zwei(d.getMonth() + 1) + '-' + zwei(d.getDate()); }
+      function heute() { return isoAus(new Date()); }
+      function teile(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); return m ? [+m[1], +m[2], +m[3]] : null; }
+      function datumDe(iso) { var t = teile(iso); return t ? zwei(t[2]) + '.' + zwei(t[1]) + '.' + t[0] : ''; }
+      function plus(iso, tage, monate) {
+        var t = teile(iso); if (!t) return '';
+        if (tage) return isoAus(new Date(t[0], t[1] - 1, t[2] + tage));
+        var d = new Date(t[0], t[1] - 1 + monate, 1);
+        var letzter = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+        d.setDate(Math.min(t[2], letzter));
+        return isoAus(d);
+      }
+      function txt(v) { return v == null ? '' : String(v); }
+      function esc(v) { return txt(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+      function sortiert() { return stand.eintraege.slice().sort(function (a, b) { var x = txt(a.datum) + txt(a.t), y = txt(b.datum) + txt(b.t); return x < y ? -1 : x > y ? 1 : 0; }); }
+      function melden(el, t, art) { el.textContent = t; el.className = 'pt-meld' + (art ? ' ' + art : ''); }
+
+      // Kopf
+      Array.prototype.forEach.call(document.querySelectorAll('#t-kopf [data-k]'), function (el) {
+        el.value = txt(stand.kopf[el.getAttribute('data-k')]);
+        el.addEventListener('input', function () { stand.kopf[el.getAttribute('data-k')] = el.value; sichern(); zeichnen(); });
+      });
+
+      // Prüfpunkte
+      function wert(id) { var el = document.querySelector('input[name="pp-' + id + '"]:checked'); return el ? el.value : 'ok'; }
+      function punkteWerte() { var r = {}; C.punkte.forEach(function (p) { r[p[0]] = wert(p[0]); }); return r; }
+      function punkteZaehlen() {
+        var m = 0, na = 0;
+        C.punkte.forEach(function (p) { var v = wert(p[0]); $('pp-' + p[0]).classList.toggle('ist-mangel', v === 'mangel'); if (v === 'mangel') m++; else if (v === 'na') na++; });
+        $('e-zaehler').textContent = m ? m + (m === 1 ? ' Mangel' : ' Mängel') + (na ? ', ' + na + '× entfällt' : '') : (na ? 'keine Mängel, ' + na + '× entfällt' : 'alle in Ordnung');
+        return m;
+      }
+      function alleOk() { C.punkte.forEach(function (p) { var el = document.querySelector('input[name="pp-' + p[0] + '"][value="ok"]'); if (el) el.checked = true; }); punkteZaehlen(); }
+      $('e-punkte').addEventListener('change', function () {
+        var m = punkteZaehlen();
+        if (m && $('e-stufe').value === '') melden($('e-meld'), 'Mangel markiert: Bitte unten beschreiben und einstufen.', '');
+      });
+      $('e-alle-ok').addEventListener('click', alleOk);
+      function stufeTipp() { var i = $('e-stufe').value; $('e-stufe-tipp').textContent = i === '' ? '' : C.stufen[+i][1]; }
+      $('e-stufe').addEventListener('change', stufeTipp);
+      Array.prototype.forEach.call(document.querySelectorAll('[data-tage]'), function (b) {
+        b.addEventListener('click', function () {
+          var basis = $('e-datum').value || heute();
+          $('e-naechste').value = plus(basis, +b.getAttribute('data-tage'), +b.getAttribute('data-monate'));
+        });
+      });
+
+      function zusammenfassung(pp) {
+        var m = [], ok = 0, na = 0;
+        C.punkte.forEach(function (p) { var v = pp[p[0]]; if (v === 'mangel') m.push(p[1]); else if (v === 'na') na++; else ok++; });
+        var rest = (ok ? ok + '× i. O.' : '') + (ok && na ? ', ' : '') + (na ? na + '× entfällt' : '');
+        if (!m.length) return { mangel: false, text: ok ? 'Alle Punkte in Ordnung (' + rest + ')' : 'Keine Beanstandung (' + rest + ')' };
+        return { mangel: true, text: 'Mangel bei: ' + m.join(', '), rest: rest ? 'übrige: ' + rest : '' };
+      }
+      function stufeText(e) { var i = e.si === '' || e.si == null ? -1 : +e.si; return i >= 0 && C.stufen[i] ? C.stufen[i][0] : ''; }
+
+      function zeichnen() {
+        var k = stand.kopf;
+        C.kopf.forEach(function (x) { $('p-' + x[0]).textContent = txt(k[x[0]]); });
+        var liste = sortiert(), html = '';
+        $('p-sub').textContent = 'Stand ' + datumDe(heute()) + ' · ' + liste.length + (liste.length === 1 ? ' Eintrag' : ' Einträge');
+        if (!liste.length) html = '<tr><td class="leer" colspan="8">' + esc(C.leer) + '</td></tr>';
+        liste.forEach(function (e) {
+          var z = zusammenfassung(e.pp), st = stufeText(e);
+          var gg = (e.gegenstand ? '<b>' + esc(e.gegenstand) + '</b>' : '') + ([e.typ, e.typ2].filter(Boolean).length ? '<small>' + esc([e.typ, e.typ2].filter(Boolean).join(' · ')) + '</small>' : '') + (e.ort ? '<small>' + esc(e.ort) + '</small>' : '');
+          var pz = z.mangel ? '<span class="mg">' + esc(z.text) + '</span>' + (z.rest ? '<small>' + esc(z.rest) + '</small>' : '') : esc(z.text);
+          var mt = (st ? '<span class="st st' + esc(C.farbe[+e.si]) + '">' + esc(st) + '</span>' + (e.mangel ? '<br>' + esc(e.mangel) : '') : 'Ohne Mangel' + (e.mangel ? '<small>Bemerkung: ' + esc(e.mangel) + '</small>' : '')) + (e.massnahme ? '<small>Maßnahme: ' + esc(e.massnahme) + '</small>' : '');
+          html += '<tr><td>' + esc(datumDe(e.datum)) + '</td><td>' + (gg || '–') + '</td><td>' + esc(e.art) + '</td><td>' + pz + '</td><td>' + mt +
+            '</td><td>' + (esc(datumDe(e.naechste)) || '–') + '</td><td>' + esc(e.name) +
+            '</td><td class="weg"><button type="button" data-weg="' + esc(e.id) + '" aria-label="Eintrag vom ' + esc(datumDe(e.datum)) + (e.gegenstand ? ', ' + esc(e.gegenstand) : '') + ' löschen" title="Löschen">✕</button></td></tr>';
+        });
+        $('p-zeilen').innerHTML = html;
+      }
+
+      // Eintrag
+      var f = $('t-eintrag'), meld = $('e-meld');
+      function felderZuruecksetzen() {
+        if (!$('e-datum').value) $('e-datum').value = heute();
+        ['e-gegenstand', 'e-mangel', 'e-massnahme', 'e-naechste'].forEach(function (id) { $(id).value = ''; });
+        ['e-typ', 'e-typ2', 'e-ort'].forEach(function (id) { if ($(id)) $(id).value = ''; });
+        $('e-stufe').value = ''; stufeTipp(); alleOk();
+        if (stand.art && !$('e-art').value) $('e-art').value = stand.art;
+        if (stand.name && !$('e-name').value) $('e-name').value = stand.name;
+      }
+      f.addEventListener('submit', function (ev) {
+        ev.preventDefault();
+        var v = function (id) { return $(id) ? $(id).value.trim() : ''; };
+        var e = {
+          id: 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), t: Date.now(),
+          datum: v('e-datum'), gegenstand: v('e-gegenstand'), art: v('e-art'), typ: v('e-typ'), typ2: v('e-typ2'), ort: v('e-ort'),
+          pp: punkteWerte(), mangel: v('e-mangel'), si: v('e-stufe'), massnahme: v('e-massnahme'), naechste: v('e-naechste'), name: v('e-name')
+        };
+        var fehlt = [];
+        if (!teile(e.datum)) fehlt.push('Datum');
+        if (C.gegenstand.pflicht && !e.gegenstand) fehlt.push(C.gegenstand.label);
+        if (!e.art) fehlt.push('Art der Prüfung');
+        if (!e.name) fehlt.push(C.pruefer);
+        if (fehlt.length) { melden(meld, 'Bitte noch ausfüllen: ' + fehlt.join(', ') + '.', 'fehler'); return; }
+        var z = zusammenfassung(e.pp);
+        if (z.mangel && !e.mangel) { melden(meld, 'Bei „Mangel“ bitte kurz beschreiben, was nicht stimmt.', 'fehler'); $('e-mangel').focus(); return; }
+        if (z.mangel && e.si === '') { melden(meld, 'Bei „Mangel“ bitte eine Einstufung wählen.', 'fehler'); $('e-stufe').focus(); return; }
+        if (e.si !== '' && !e.mangel) { melden(meld, 'Zur Einstufung bitte den Mangel kurz beschreiben.', 'fehler'); $('e-mangel').focus(); return; }
+        if (e.naechste && !teile(e.naechste)) e.naechste = '';
+        stand.eintraege.push(e);
+        stand.name = e.name; stand.art = e.art;
+        sichern(); zeichnen(); felderZuruecksetzen();
+        melden(meld, 'Eingetragen: ' + C.nomen + (e.gegenstand ? ' ' + e.gegenstand : '') + ', ' + datumDe(e.datum) + (z.mangel ? ', mit Mangel.' : ', ohne Mangel.') + ' Das Protokoll steht unten.', 'ok');
+      });
+
+      // Löschen mit Rückgängig
+      var aMeld = $('a-meld'), zuletzt = null, zuletztTimer = null;
+      $('p-zeilen').addEventListener('click', function (ev) {
+        var b = ev.target.closest ? ev.target.closest('button[data-weg]') : null;
+        if (!b) return;
+        var id = b.getAttribute('data-weg'), i = -1;
+        stand.eintraege.forEach(function (e, j) { if (e.id === id) i = j; });
+        if (i < 0) return;
+        zuletzt = stand.eintraege.splice(i, 1);
+        sichern(); zeichnen();
+        aMeld.className = 'pt-meld';
+        aMeld.innerHTML = 'Eintrag gelöscht. <button type="button" id="a-undo">Rückgängig</button>';
+        clearTimeout(zuletztTimer);
+        zuletztTimer = setTimeout(function () { zuletzt = null; aMeld.textContent = ''; }, 8000);
+      });
+      aMeld.addEventListener('click', function (ev) {
+        if (!ev.target || ev.target.id !== 'a-undo' || !zuletzt) return;
+        stand.eintraege = stand.eintraege.concat(zuletzt); zuletzt = null;
+        sichern(); zeichnen(); melden(aMeld, 'Wiederhergestellt.', 'ok');
+      });
+
+      // Alle löschen: zweimal tippen (kein Browser-Dialog)
+      var leeren = $('a-leeren'), scharfTimer = null;
+      leeren.addEventListener('click', function () {
+        if (!stand.eintraege.length) { melden(aMeld, 'Es gibt noch keine Einträge.', ''); return; }
+        if (!leeren.classList.contains('scharf')) {
+          leeren.classList.add('scharf'); leeren.textContent = 'Wirklich alle ' + stand.eintraege.length + ' löschen?';
+          clearTimeout(scharfTimer);
+          scharfTimer = setTimeout(function () { leeren.classList.remove('scharf'); leeren.textContent = 'Alle Einträge löschen'; }, 5000);
+          return;
+        }
+        clearTimeout(scharfTimer);
+        zuletzt = stand.eintraege; stand.eintraege = [];
+        leeren.classList.remove('scharf'); leeren.textContent = 'Alle Einträge löschen';
+        sichern(); zeichnen();
+        aMeld.className = 'pt-meld';
+        aMeld.innerHTML = 'Alle Einträge gelöscht. <button type="button" id="a-undo">Rückgängig</button>';
+        clearTimeout(zuletztTimer);
+        zuletztTimer = setTimeout(function () { zuletzt = null; aMeld.textContent = ''; }, 10000);
+      });
+
+      // PDF / Drucken: Dateiname über den Seitentitel
+      var titelAlt = document.title;
+      function dateiName() { var o = txt(stand.kopf[C.kopf[0][0]]).replace(/[^\wäöüÄÖÜß -]+/g, '').trim().slice(0, 40); return C.datei + (o ? ' ' + o : '') + ' ' + datumDe(heute()); }
+      $('a-pdf').addEventListener('click', function () {
+        if (!stand.eintraege.length) { melden(aMeld, 'Trag zuerst ein Gerät ein.', 'fehler'); return; }
+        document.title = dateiName();
+        window.print();
+      });
+      window.addEventListener('afterprint', function () { document.title = titelAlt; });
+
+      // CSV (Semikolon + BOM, damit Excel Umlaute und Spalten richtig liest)
+      $('a-csv').addEventListener('click', function () {
+        if (!stand.eintraege.length) { melden(aMeld, 'Es gibt noch keine Einträge.', 'fehler'); return; }
+        // Formel-Schutz für Excel (=, +, -, @ am Anfang)
+        var q = function (v) { var s = txt(v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
+        var wort = { ok: 'i. O.', mangel: 'Mangel', na: 'entfällt' };
+        var zeilen = C.kopf.map(function (x) { return [x[1], stand.kopf[x[0]]]; });
+        zeilen.push([]);
+        var kopf = ['Datum', C.gegenstand.label];
+        if (C.typ) kopf.push(C.typ); if (C.typ2) kopf.push(C.typ2); if (C.ort) kopf.push(C.ort);
+        kopf.push('Art der Prüfung');
+        C.punkte.forEach(function (p, i) { kopf.push((i + 1) + ' ' + p[1]); });
+        kopf.push('Mängel / Bemerkung', 'Einstufung', 'Maßnahme', C.naechste, C.pruefer);
+        zeilen.push(kopf);
+        sortiert().forEach(function (e) {
+          var r = [datumDe(e.datum), e.gegenstand];
+          if (C.typ) r.push(e.typ); if (C.typ2) r.push(e.typ2); if (C.ort) r.push(e.ort);
+          r.push(e.art);
+          C.punkte.forEach(function (p) { r.push(wort[e.pp[p[0]]] || ''); });
+          r.push(e.mangel, stufeText(e), e.massnahme, datumDe(e.naechste), e.name);
+          zeilen.push(r);
+        });
+        var csv = '\ufeff' + zeilen.map(function (r) { return r.map(q).join(';'); }).join('\r\n');
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+        a.download = dateiName().replace(/\s+/g, '-') + '.csv';
+        document.body.appendChild(a); a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+        melden(aMeld, 'Tabelle heruntergeladen.', 'ok');
+      });
+
+      speicherHinweis();
+      $('e-datum').value = heute();
+      felderZuruecksetzen();
+      punkteZaehlen();
+      zeichnen();
+    })();
+  </script>
+</body>
+</html>
