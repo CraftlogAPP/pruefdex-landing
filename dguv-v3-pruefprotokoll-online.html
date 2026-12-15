@@ -263,6 +263,21 @@
     .pt-cta { background: var(--pa-w); border: 2px solid var(--pa); border-radius: 18px; padding: 26px 24px; margin: 34px 0 10px; }
     .pt-cta h2 { font-size: 22px; font-weight: 850; margin: 0 0 8px; }
     .pt-cta p { font-size: 15.5px; line-height: 1.6; color: var(--pi); margin: 0 0 16px; }
+    /* Regelwerke und offizielle Quellen (15.12.2026) */
+    .pt-quellen { margin: 30px 0 10px; }
+    .pt-quellen h2 { font-size: 20px; font-weight: 850; margin: 0 0 8px; }
+    .pt-quellen p { font-size: 14.5px; line-height: 1.55; color: var(--pm); margin: 0 0 12px; }
+    .pt-quellen ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .pt-quellen li { display: flex; gap: 12px; align-items: flex-start; margin: 0; padding: 11px 14px; border-radius: 12px; background: var(--pk); border: 1px solid var(--pr); font-size: 15px; line-height: 1.45; }
+    .pt-quellen li > span:last-child { min-width: 0; }
+    .pt-quellen a { color: var(--pa-t); font-weight: 650; overflow-wrap: anywhere; }
+    .pt-quellen small { display: block; font-size: 12.5px; color: var(--pm); margin-top: 2px; }
+    .pt-cc { flex: none; display: inline-grid; place-items: center; min-width: 34px; height: 22px; margin-top: 1px; padding: 0 6px; border-radius: 6px;
+      font-size: 11.5px; font-weight: 800; letter-spacing: .05em; background: var(--pa-w); color: var(--pa-t); border: 1px solid var(--pa); }
+    .pt-quellen p.pt-q-norm { font-size: 13px; margin: 10px 0 0; }
+    .pt a.pt-q { color: var(--pa-t); text-decoration: underline; text-underline-offset: 2px; }
+    .pt-sheet a, .pt-sheet a.pt-q { color: #111; }
+    a.head-norm { text-decoration: none; } a.head-norm:hover { text-decoration: underline; }
     .pt-hinweis { font-size: 13px; line-height: 1.55; color: var(--pm); margin: 26px 0 10px; padding-top: 16px; border-top: 1px solid var(--pr); }
     @media (max-width: 640px) {
       .pt-grid, .pt-grid.drei { grid-template-columns: 1fr; }
@@ -293,9 +308,9 @@
   </style>
 
   <!-- FAQPage strukturierte Daten -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DGUV-V3-Prüfprotokoll online (PrüfDex)","url":"https://pruefdex.dexware.app/dguv-v3-pruefprotokoll-online.html","description":"DGUV V3 Prüfprotokoll für ortsveränderliche Elektrogeräte gratis online ausfüllen: Sichtprüfung, Messwerte, Ergebnis, nächste Frist, PDF. Ohne Konto.","applicationCategory":"BusinessApplication","operatingSystem":"Browser","inLanguage":"de","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Dexware","url":"https://dexware.app/"},"datePublished":"2026-12-09","dateModified":"2026-12-09"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"DGUV-V3-Prüfprotokoll online (PrüfDex)","url":"https://pruefdex.dexware.app/dguv-v3-pruefprotokoll-online.html","description":"DGUV V3 Prüfprotokoll für ortsveränderliche Elektrogeräte gratis online ausfüllen: Sichtprüfung, Messwerte, Ergebnis, nächste Frist, PDF. Ohne Konto.","applicationCategory":"BusinessApplication","operatingSystem":"Browser","inLanguage":"de","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"publisher":{"@type":"Organization","name":"Dexware","url":"https://dexware.app/"},"datePublished":"2026-12-09","dateModified":"2026-12-15"}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PrüfDex","item":"https://pruefdex.dexware.app/"},{"@type":"ListItem","position":2,"name":"Ratgeber","item":"https://pruefdex.dexware.app/ratgeber-dguv-v3.html"},{"@type":"ListItem","position":3,"name":"Prüfprotokoll online","item":"https://pruefdex.dexware.app/dguv-v3-pruefprotokoll-online.html"}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist das DGUV-V3-Prüfprotokoll wirklich kostenlos?","acceptedAnswer":{"@type":"Answer","text":"Ja. Du brauchst kein Konto und keine Anmeldung, und es gibt keine Werbung. Du trägst deine Geräte ein und speicherst das Protokoll als PDF oder druckst es aus."}},{"@type":"Question","name":"Was muss im DGUV-V3-Prüfprotokoll stehen?","acceptedAnswer":{"@type":"Answer","text":"Die BetrSichV (§ 14 Abs. 7) verlangt mindestens Art und Umfang der Prüfung, das Ergebnis sowie Name und Unterschrift der prüfenden Person. Nachvollziehbar wird das Protokoll mit der Kennung des Geräts, der Prüfgrundlage, dem Ergebnis der Sichtprüfung, den einzelnen Messwerten, dem Gesamtergebnis, dem Prüfdatum und der nächsten Frist. Mehr im Ratgeber DGUV V3."}},{"@type":"Question","name":"Wie oft müssen Elektrogeräte nach DGUV V3 geprüft werden?","acceptedAnswer":{"@type":"Answer","text":"Das legt der Unternehmer in der Gefährdungsbeurteilung fest. Richtwert der DGUV Vorschrift 3: 6 Monate, auf Baustellen 3 Monate. Bei einer Fehlerquote unter 2 % ist eine Verlängerung möglich, höchstens auf 12 Monate (Werkstatt, Baustelle) oder 24 Monate (Büro). Mehr im Ratgeber DGUV V3 Prüffristen."}},{"@type":"Question","name":"Wer darf die DGUV-V3-Prüfung durchführen?","acceptedAnswer":{"@type":"Answer","text":"Eine Elektrofachkraft bzw. eine zur Prüfung befähigte Person nach TRBS 1203, mit geeigneten, kalibrierten Prüfgeräten. Unterwiesene Personen dürfen nur einzelne Handgriffe unter deren Aufsicht übernehmen. Das Werkzeug ersetzt diese Prüfung nicht, es hält nur fest, was festgestellt wurde."}},{"@type":"Question","name":"Welche Grenzwerte gelten bei der Messung?","acceptedAnswer":{"@type":"Answer","text":"Geläufige Richtwerte, angelehnt an DIN EN 50699 (VDE 0702): Schutzleiterwiderstand bis 5 m Leitung höchstens 0,3 Ω (je weitere 7,5 m + 0,1 Ω, max. 1 Ω), Isolationswiderstand mindestens 1 MΩ bei Schutzklasse I und 2 MΩ bei Schutzklasse II, Schutzleiterstrom höchstens 3,5 mA, Berührungsstrom höchstens 0,5 mA. Maßgeblich ist die Norm für das jeweilige Gerät; die Bewertung übernimmt die Fachkraft."}},{"@type":"Question","name":"Gilt die DGUV V3 auch in Österreich?","acceptedAnswer":{"@type":"Answer","text":"Nein, die DGUV Vorschrift 3 gilt nur in Deutschland. In Österreich gelten eigene Vorschriften, unter anderem die Elektroschutzverordnung 2012 und die OVE-Normen, in der Schweiz unter anderem VUV und Vorgaben der Suva."}},{"@type":"Question","name":"Wo werden meine Einträge gespeichert?","acceptedAnswer":{"@type":"Answer","text":"Nur im Browser auf deinem Gerät, damit sie beim nächsten Besuch noch da sind. An uns oder an andere wird nichts übertragen. Auf einem anderen Gerät oder nach dem Löschen der Browserdaten sind die Einträge nicht mehr da. Speichere das Protokoll deshalb regelmäßig als PDF."}},{"@type":"Question","name":"Kann ich das Protokoll am Handy ausfüllen?","acceptedAnswer":{"@type":"Answer","text":"Ja, die Seite funktioniert am Handy, Tablet und PC. Für das PDF tippst du auf „Als PDF speichern“ und wählst im Druckfenster „Als PDF speichern“. Am iPhone geht das über das Druckfenster und dann „Teilen“."}},{"@type":"Question","name":"Was kann die PrüfDex-App mehr?","acceptedAnswer":{"@type":"Answer","text":"PrüfDex nimmt Sichtprüfung und Messwerte am Handy auf, bewertet jeden Messwert nach Schutzklasse, berechnet die nächste Frist und erzeugt Protokoll und Prüfplakette mit QR-Code je Gerät. Prüfdienstleister trennen ihre Kunden. Bis zu 3 Geräte und 5 Prüfungen sind kostenlos."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ist das DGUV-V3-Prüfprotokoll wirklich kostenlos?","acceptedAnswer":{"@type":"Answer","text":"Ja. Du brauchst kein Konto und keine Anmeldung, und es gibt keine Werbung. Du trägst deine Geräte ein und speicherst das Protokoll als PDF oder druckst es aus."}},{"@type":"Question","name":"Was muss im DGUV-V3-Prüfprotokoll stehen?","acceptedAnswer":{"@type":"Answer","text":"Die BetrSichV (§ 14 Abs. 7) verlangt mindestens Art und Umfang der Prüfung, das Ergebnis sowie Name und Unterschrift der prüfenden Person. Nachvollziehbar wird das Protokoll mit der Kennung des Geräts, der Prüfgrundlage, dem Ergebnis der Sichtprüfung, den einzelnen Messwerten, dem Gesamtergebnis, dem Prüfdatum und der nächsten Frist. Mehr im Ratgeber DGUV V3."}},{"@type":"Question","name":"Wie oft müssen Elektrogeräte nach DGUV V3 geprüft werden?","acceptedAnswer":{"@type":"Answer","text":"Das legt der Unternehmer in der Gefährdungsbeurteilung fest. Richtwert der DGUV Vorschrift 3 (Durchführungsanweisungen zu § 5, Tabelle 1B): 6 Monate, auf Baustellen 3 Monate. Bei einer Fehlerquote unter 2 % ist eine Verlängerung möglich, höchstens auf 12 Monate (Werkstatt, Baustelle) oder 24 Monate (Büro). Mehr im Ratgeber DGUV V3 Prüffristen."}},{"@type":"Question","name":"Wer darf die DGUV-V3-Prüfung durchführen?","acceptedAnswer":{"@type":"Answer","text":"Eine Elektrofachkraft bzw. eine zur Prüfung befähigte Person nach TRBS 1203, mit geeigneten, kalibrierten Prüfgeräten. Unterwiesene Personen dürfen nur einzelne Handgriffe unter deren Aufsicht übernehmen. Das Werkzeug ersetzt diese Prüfung nicht, es hält nur fest, was festgestellt wurde."}},{"@type":"Question","name":"Welche Grenzwerte gelten bei der Messung?","acceptedAnswer":{"@type":"Answer","text":"Geläufige Richtwerte, angelehnt an DIN EN 50699 (VDE 0702): Schutzleiterwiderstand bis 5 m Leitung höchstens 0,3 Ω (je weitere 7,5 m + 0,1 Ω, max. 1 Ω), Isolationswiderstand mindestens 1 MΩ bei Schutzklasse I und 2 MΩ bei Schutzklasse II, Schutzleiterstrom höchstens 3,5 mA, Berührungsstrom höchstens 0,5 mA. Maßgeblich ist die Norm für das jeweilige Gerät; die Bewertung übernimmt die Fachkraft."}},{"@type":"Question","name":"Gilt die DGUV V3 auch in Österreich?","acceptedAnswer":{"@type":"Answer","text":"Nein, die DGUV Vorschrift 3 gilt nur in Deutschland. In Österreich gelten eigene Vorschriften, unter anderem die Elektroschutzverordnung 2012 und die OVE-Normen, in der Schweiz unter anderem VUV und Vorgaben der Suva."}},{"@type":"Question","name":"Wo werden meine Einträge gespeichert?","acceptedAnswer":{"@type":"Answer","text":"Nur im Browser auf deinem Gerät, damit sie beim nächsten Besuch noch da sind. An uns oder an andere wird nichts übertragen. Auf einem anderen Gerät oder nach dem Löschen der Browserdaten sind die Einträge nicht mehr da. Speichere das Protokoll deshalb regelmäßig als PDF."}},{"@type":"Question","name":"Kann ich das Protokoll am Handy ausfüllen?","acceptedAnswer":{"@type":"Answer","text":"Ja, die Seite funktioniert am Handy, Tablet und PC. Für das PDF tippst du auf „Als PDF speichern“ und wählst im Druckfenster „Als PDF speichern“. Am iPhone geht das über das Druckfenster und dann „Teilen“."}},{"@type":"Question","name":"Was kann die PrüfDex-App mehr?","acceptedAnswer":{"@type":"Answer","text":"PrüfDex nimmt Sichtprüfung und Messwerte am Handy auf, bewertet jeden Messwert nach Schutzklasse, berechnet die nächste Frist und erzeugt Protokoll und Prüfplakette mit QR-Code je Gerät. Prüfdienstleister trennen ihre Kunden. Bis zu 3 Geräte und 5 Prüfungen sind kostenlos."}}]}</script>
 </head>
 <body>
   <div class="sitehead">
@@ -319,7 +334,7 @@
       <h1>DGUV V3 Prüfprotokoll für Elektrogeräte <span class="pt-hl">online ausfüllen</span></h1>
       <p class="pt-lead">Gerät für Gerät Sichtprüfung, Messungen und Funktionsprüfung abhaken und die Messwerte eintragen: Unten entsteht dein Prüfprotokoll für ortsveränderliche elektrische Geräte, das du als PDF speicherst oder druckst. Kostenlos und ohne Konto. Deine Einträge bleiben auf deinem Gerät.</p>
       <p class="pt-meta">Kostenlos · Ohne Anmeldung · Für Elektrofachkräfte, Elektrobetriebe und Prüfdienstleister</p>
-      <p class="pt-wichtig"><strong>Wichtig:</strong> Das Werkzeug hilft dir, das Ergebnis sauber festzuhalten. Messen und bewerten muss eine <strong>Elektrofachkraft</strong> bzw. zur Prüfung befähigte Person mit kalibriertem Prüfgerät; das Protokoll ersetzt diese Prüfung nicht. Die DGUV Vorschrift&nbsp;3 gilt nur in Deutschland.</p>
+      <p class="pt-wichtig"><strong>Wichtig:</strong> Das Werkzeug hilft dir, das Ergebnis sauber festzuhalten. Messen und bewerten muss eine <strong>Elektrofachkraft</strong> bzw. zur Prüfung befähigte Person mit kalibriertem Prüfgerät; das Protokoll ersetzt diese Prüfung nicht. Die <a class="pt-q" href="https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1052/elektrische-anlagen-und-betriebsmittel" target="_blank" rel="noopener">DGUV Vorschrift&nbsp;3</a> gilt nur in Deutschland.</p>
 
       <section class="pt-tool" id="t-kopf" aria-labelledby="h-kopf">
         <h2 id="h-kopf"><span class="pt-nr">1</span>Betrieb und Standort</h2>
@@ -467,10 +482,10 @@
         <div class="pt-bar">
           <button class="pt-btn" type="button" id="a-pdf">Als PDF speichern / drucken</button>
           <button class="pt-btn leise" type="button" id="a-csv">Als Tabelle (CSV, Excel)</button>
-          <button class="pt-btn warn" type="button" id="a-leeren">Alle Einträge löschen</button>
+          <button class="pt-btn warn" type="button" id="a-leeren">Alles löschen</button>
         </div>
         <p class="pt-meld" id="a-meld" role="status" aria-live="polite"></p>
-        <p class="pt-speicher" id="a-speicher">Deine Einträge speichert nur dein Browser auf diesem Gerät. Es wird nichts an uns übertragen.</p>
+        <p class="pt-speicher" id="a-speicher">Deine Einträge speichert nur dein Browser auf diesem Gerät. Es wird nichts an uns übertragen. „Alles löschen“ entfernt Einträge, Kopfdaten und Namen wieder von diesem Gerät.</p>
       </div>
 
       <div class="pt-sheet" id="protokoll">
@@ -489,12 +504,12 @@
             <tr><td class="leer" colspan="8">Noch kein Gerät eingetragen. Prüf oben das erste.</td></tr>
           </tbody>
         </table>
-        <p class="umfang"><b>Prüfumfang je Eintrag:</b> Sichtprüfung und Messungen wie in der PrüfDex-App, angelehnt an DIN EN 50699 (VDE 0702) und DIN EN 50678 (VDE 0701): 1&nbsp;Gehäuse unbeschädigt · 2&nbsp;Anschlussleitung / Kabel unbeschädigt · 3&nbsp;Stecker unbeschädigt · 4&nbsp;Zugentlastung wirksam · 5&nbsp;Knickschutz vorhanden · 6&nbsp;Schalter / Bedienelemente funktionsfähig · 7&nbsp;Lüftungsöffnungen frei · 8&nbsp;Keine Überhitzungs- / Brandspuren · 9&nbsp;Kennzeichnung / Aufschriften lesbar · 10&nbsp;Schutzleiterwiderstand (nur Schutzklasse I) · 11&nbsp;Isolationswiderstand · 12&nbsp;Schutzleiter-, Ersatzableit- bzw. Berührungsstrom · 13&nbsp;Funktionsprüfung. i.&nbsp;O. = in Ordnung.</p>
+        <p class="umfang"><b>Prüfumfang je Eintrag:</b> Sichtprüfung und Messungen wie in der PrüfDex-App, dazu die abschließende Funktionsprüfung; angelehnt an DIN EN 50699 (VDE 0702) und DIN EN 50678 (VDE 0701): 1&nbsp;Gehäuse unbeschädigt · 2&nbsp;Anschlussleitung / Kabel unbeschädigt · 3&nbsp;Stecker unbeschädigt · 4&nbsp;Zugentlastung wirksam · 5&nbsp;Knickschutz vorhanden · 6&nbsp;Schalter / Bedienelemente funktionsfähig · 7&nbsp;Lüftungsöffnungen frei · 8&nbsp;Keine Überhitzungs- / Brandspuren · 9&nbsp;Kennzeichnung / Aufschriften lesbar · 10&nbsp;Schutzleiterwiderstand (nur Schutzklasse I) · 11&nbsp;Isolationswiderstand · 12&nbsp;Schutzleiter-, Ersatzableit- bzw. Berührungsstrom · 13&nbsp;Funktionsprüfung. i.&nbsp;O. = in Ordnung.</p>
         <div class="unter">
           <div>Datum, Unterschrift der Elektrofachkraft</div>
           <div>Gesehen: Datum, Unterschrift Auftraggeber / Unternehmer</div>
         </div>
-        <p class="fuss">Erstellt mit dem kostenlosen Prüfprotokoll von PrüfDex (pruefdex.dexware.app). Alle Angaben wurden von Hand eingetragen. Ersetzt nicht die Prüfung durch eine Elektrofachkraft. Vorlage zur Dokumentation – keine Behörden-App, keine Rechtsberatung; maßgeblich sind Gefährdungsbeurteilung und Herstellerangaben.</p>
+        <p class="fuss">Erstellt mit <a href="https://play.google.com/store/apps/details?id=de.pruefdex.app&amp;referrer=utm_source%3Dpruefdex-pdf%26utm_medium%3Dpdf%26utm_campaign%3Ddguv-v3-pruefprotokoll-online">PrüfDex – DGUV-V3-Prüfung per App dokumentieren</a> (<a href="https://pruefdex.dexware.app/">pruefdex.dexware.app</a>). Alle Angaben wurden von Hand eingetragen. Ersetzt nicht die Prüfung durch eine Elektrofachkraft. Privates Angebot von Dexware – keine Behörden-Vorlage, keine Rechtsberatung; maßgeblich sind Gefährdungsbeurteilung und Herstellerangaben.</p>
       </div>
 
       <div class="pt-box">
@@ -508,7 +523,7 @@
           <li>Jedes Gerät eindeutig kennzeichnen, z. B. mit Inventarnummer, und den Standort mit eintragen.</li>
           <li>Erst die Sichtprüfung: Ein Gerät mit sichtbarem Defekt fällt sofort durch und wird nicht weitergemessen.</li>
           <li>Die Grenzwerte in den Hinweisen sind Orientierungsgrößen angelehnt an DIN EN 50699 (VDE 0702). Maßgeblich ist die Norm für das jeweilige Gerät; Heizgeräte mit hoher Leistung haben zum Beispiel abweichende Grenzwerte.</li>
-          <li>Die Prüffrist legt der Unternehmer in der Gefährdungsbeurteilung fest. Richtwert: 6 Monate, auf Baustellen 3 Monate; bei einer Fehlerquote unter 2 % höchstens 12 Monate (Werkstatt, Baustelle) bzw. 24 Monate (Büro).</li>
+          <li>Die Prüffrist legt der Unternehmer in der Gefährdungsbeurteilung fest. Richtwert der <a class="pt-q" href="https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1052/elektrische-anlagen-und-betriebsmittel" target="_blank" rel="noopener">DGUV Vorschrift 3</a> (Durchführungsanweisungen zu § 5, Tabelle 1B): 6 Monate, auf Baustellen 3 Monate; bei einer Fehlerquote unter 2 % höchstens 12 Monate (Werkstatt, Baustelle) bzw. 24 Monate (Büro).</li>
           <li>Ablauf und Pflichtangaben stehen im <a href="ratgeber-dguv-v3.html">Ratgeber DGUV V3</a>, die Fristen je Umgebung im <a href="ratgeber-dguv-v3-prueffristen.html">Ratgeber DGUV V3 Prüffristen</a>.</li>
         </ul>
       </div>
@@ -521,15 +536,15 @@
         </details>
         <details>
           <summary>Was muss im DGUV-V3-Prüfprotokoll stehen?</summary>
-          <p>Die BetrSichV (§ 14 Abs. 7) verlangt mindestens Art und Umfang der Prüfung, das Ergebnis sowie Name und Unterschrift der prüfenden Person. Nachvollziehbar wird das Protokoll mit der Kennung des Geräts, der Prüfgrundlage, dem Ergebnis der Sichtprüfung, den einzelnen Messwerten, dem Gesamtergebnis, dem Prüfdatum und der nächsten Frist. Mehr im <a href="ratgeber-dguv-v3.html">Ratgeber DGUV V3</a>.</p>
+          <p>Die <a class="pt-q" href="https://www.gesetze-im-internet.de/betrsichv_2015/__14.html" target="_blank" rel="noopener">BetrSichV (§ 14 Abs. 7)</a> verlangt mindestens Art und Umfang der Prüfung, das Ergebnis sowie Name und Unterschrift der prüfenden Person. Nachvollziehbar wird das Protokoll mit der Kennung des Geräts, der Prüfgrundlage, dem Ergebnis der Sichtprüfung, den einzelnen Messwerten, dem Gesamtergebnis, dem Prüfdatum und der nächsten Frist. Mehr im <a href="ratgeber-dguv-v3.html">Ratgeber DGUV V3</a>.</p>
         </details>
         <details>
           <summary>Wie oft müssen Elektrogeräte nach DGUV V3 geprüft werden?</summary>
-          <p>Das legt der Unternehmer in der Gefährdungsbeurteilung fest. Richtwert der DGUV Vorschrift 3: 6 Monate, auf Baustellen 3 Monate. Bei einer Fehlerquote unter 2 % ist eine Verlängerung möglich, höchstens auf 12 Monate (Werkstatt, Baustelle) oder 24 Monate (Büro). Mehr im <a href="ratgeber-dguv-v3-prueffristen.html">Ratgeber DGUV V3 Prüffristen</a>.</p>
+          <p>Das legt der Unternehmer in der Gefährdungsbeurteilung fest. Richtwert der <a class="pt-q" href="https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1052/elektrische-anlagen-und-betriebsmittel" target="_blank" rel="noopener">DGUV Vorschrift 3</a> (Durchführungsanweisungen zu § 5, Tabelle 1B): 6 Monate, auf Baustellen 3 Monate. Bei einer Fehlerquote unter 2 % ist eine Verlängerung möglich, höchstens auf 12 Monate (Werkstatt, Baustelle) oder 24 Monate (Büro). Mehr im <a href="ratgeber-dguv-v3-prueffristen.html">Ratgeber DGUV V3 Prüffristen</a>.</p>
         </details>
         <details>
           <summary>Wer darf die DGUV-V3-Prüfung durchführen?</summary>
-          <p>Eine Elektrofachkraft bzw. eine zur Prüfung befähigte Person nach TRBS 1203, mit geeigneten, kalibrierten Prüfgeräten. Unterwiesene Personen dürfen nur einzelne Handgriffe unter deren Aufsicht übernehmen. Das Werkzeug ersetzt diese Prüfung nicht, es hält nur fest, was festgestellt wurde.</p>
+          <p>Eine Elektrofachkraft bzw. eine zur Prüfung befähigte Person nach <a class="pt-q" href="https://www.baua.de/DE/Angebote/Regelwerk/TRBS/TRBS-1203.html" target="_blank" rel="noopener">TRBS 1203</a>, mit geeigneten, kalibrierten Prüfgeräten. Unterwiesene Personen dürfen nur einzelne Handgriffe unter deren Aufsicht übernehmen. Das Werkzeug ersetzt diese Prüfung nicht, es hält nur fest, was festgestellt wurde.</p>
         </details>
         <details>
           <summary>Welche Grenzwerte gelten bei der Messung?</summary>
@@ -537,7 +552,7 @@
         </details>
         <details>
           <summary>Gilt die DGUV V3 auch in Österreich?</summary>
-          <p>Nein, die DGUV Vorschrift 3 gilt nur in Deutschland. In Österreich gelten eigene Vorschriften, unter anderem die Elektroschutzverordnung 2012 und die OVE-Normen, in der Schweiz unter anderem VUV und Vorgaben der Suva.</p>
+          <p>Nein, die <a class="pt-q" href="https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1052/elektrische-anlagen-und-betriebsmittel" target="_blank" rel="noopener">DGUV Vorschrift 3</a> gilt nur in Deutschland. In Österreich gelten eigene Vorschriften, unter anderem die <a class="pt-q" href="https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=20007682&amp;Paragraf=9" target="_blank" rel="noopener">Elektroschutzverordnung 2012</a> und die OVE-Normen, in der Schweiz unter anderem <a class="pt-q" href="https://www.fedlex.admin.ch/eli/cc/1983/1968_1968_1968/de" target="_blank" rel="noopener">VUV</a> und Vorgaben der Suva.</p>
         </details>
         <details>
           <summary>Wo werden meine Einträge gespeichert?</summary>
@@ -559,7 +574,21 @@
         <a class="pt-btn" href="https://play.google.com/store/apps/details?id=de.pruefdex.app&amp;referrer=utm_source%3Dpruefdex-ratgeber%26utm_medium%3Dweb%26utm_campaign%3Ddguv-v3-pruefprotokoll-online">PrüfDex im Play Store →</a>
       </div>
 
-      <p class="pt-hinweis"><strong>Vorlage zur Dokumentation – keine Behörden-App, keine Rechtsberatung; maßgeblich sind Gefährdungsbeurteilung und Herstellerangaben.</strong><br />Hinweis: Dieses Werkzeug und die Informationen sind allgemein gehalten. Sie ersetzen weder die Prüfung durch eine Elektrofachkraft noch eine Rechtsberatung. Maßgeblich sind DGUV Vorschrift 3, DIN EN 50699 (VDE 0702), DIN EN 50678 (VDE 0701), die Angaben des Herstellers und die Gefährdungsbeurteilung. Die DGUV Vorschrift 3 gilt nur in Deutschland.</p>
+      <section class="pt-quellen" id="quellen" aria-labelledby="h-quellen">
+        <h2 id="h-quellen">Regelwerke und offizielle Quellen</h2>
+        <p>Die genannten Vorschriften im Original, bei der amtlichen oder herausgebenden Stelle. Diese Seite ist ein privates Angebot von Dexware – keine Behörden-Seite, keine Rechtsberatung.</p>
+        <ul>
+          <li><span class="pt-cc" title="Deutschland">DE</span><span><a href="https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1052/elektrische-anlagen-und-betriebsmittel" target="_blank" rel="noopener">DGUV Vorschrift 3 „Elektrische Anlagen und Betriebsmittel“</a><small>publikationen.dguv.de</small></span></li>
+          <li><span class="pt-cc" title="Deutschland">DE</span><span><a href="https://www.gesetze-im-internet.de/betrsichv_2015/__14.html" target="_blank" rel="noopener">Betriebssicherheitsverordnung § 14 (Prüfung von Arbeitsmitteln)</a><small>gesetze-im-internet.de</small></span></li>
+          <li><span class="pt-cc" title="Deutschland">DE</span><span><a href="https://www.baua.de/DE/Angebote/Regelwerk/TRBS/TRBS-1203.html" target="_blank" rel="noopener">TRBS 1203 „Zur Prüfung befähigte Personen“</a><small>baua.de</small></span></li>
+          <li><span class="pt-cc" title="Österreich">AT</span><span><a href="https://www.ris.bka.gv.at/NormDokument.wxe?Abfrage=Bundesnormen&amp;Gesetzesnummer=20007682&amp;Paragraf=9" target="_blank" rel="noopener">Eigene Vorschrift: Elektroschutzverordnung 2012 § 9</a><small>Rechtsinformationssystem des Bundes (ris.bka.gv.at)</small></span></li>
+          <li><span class="pt-cc" title="Schweiz">CH</span><span><a href="https://www.fedlex.admin.ch/eli/cc/2002/22/de" target="_blank" rel="noopener">Eigene Vorschrift: Niederspannungs-Installationsverordnung (NIV)</a><small>Bundesrecht der Schweiz (fedlex.admin.ch)</small></span></li>
+          <li><span class="pt-cc" title="Schweiz">CH</span><span><a href="https://www.fedlex.admin.ch/eli/cc/1983/1968_1968_1968/de" target="_blank" rel="noopener">Verordnung über die Unfallverhütung (VUV)</a><small>Bundesrecht der Schweiz (fedlex.admin.ch)</small></span></li>
+        </ul>
+        <p class="pt-q-norm">Normen wie DIN EN 50699 (VDE 0702) sind nicht frei abrufbar und deshalb nicht verlinkt.</p>
+      </section>
+
+      <p class="pt-hinweis"><strong>Privates Angebot von Dexware – keine Behörden-Seite, keine Rechtsberatung.</strong> Keine Verbindung zu DGUV, Berufsgenossenschaften, AUVA, Arbeitsinspektion, SUVA oder Behörden. Das Werkzeug ist eine Vorlage zur Dokumentation; maßgeblich sind Gefährdungsbeurteilung und Herstellerangaben.<br />Hinweis: Dieses Werkzeug und die Informationen sind allgemein gehalten. Sie ersetzen weder die Prüfung durch eine Elektrofachkraft noch eine Rechtsberatung. Maßgeblich sind <a class="pt-q" href="https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1052/elektrische-anlagen-und-betriebsmittel" target="_blank" rel="noopener">DGUV Vorschrift 3</a>, DIN EN 50699 (VDE 0702), DIN EN 50678 (VDE 0701), die Angaben des Herstellers und die Gefährdungsbeurteilung. Die <a class="pt-q" href="https://publikationen.dguv.de/regelwerk/dguv-vorschriften/1052/elektrische-anlagen-und-betriebsmittel" target="_blank" rel="noopener">DGUV Vorschrift 3</a> gilt nur in Deutschland.</p>
     </main>
 
   <footer>
@@ -727,7 +756,7 @@
         var id = b.getAttribute('data-weg'), i = -1;
         stand.eintraege.forEach(function (e, j) { if (e.id === id) i = j; });
         if (i < 0) return;
-        zuletzt = stand.eintraege.splice(i, 1);
+        zuletzt = stand.eintraege.splice(i, 1); zuletztAlles = null;
         sichern(); zeichnen();
         aMeld.className = 'pt-meld';
         aMeld.innerHTML = 'Eintrag gelöscht. <button type="button" id="a-undo">Rückgängig</button>';
@@ -735,29 +764,42 @@
         zuletztTimer = setTimeout(function () { zuletzt = null; aMeld.textContent = ''; }, 8000);
       });
       aMeld.addEventListener('click', function (ev) {
-        if (!ev.target || ev.target.id !== 'a-undo' || !zuletzt) return;
-        stand.eintraege = stand.eintraege.concat(zuletzt); zuletzt = null;
+        if (!ev.target || ev.target.id !== 'a-undo') return;
+        if (zuletztAlles) { stand = zuletztAlles; zuletztAlles = null; zuletzt = null; formularAusStand(); }
+        else if (zuletzt) { stand.eintraege = stand.eintraege.concat(zuletzt); zuletzt = null; }
+        else return;
         sichern(); zeichnen(); melden(aMeld, 'Wiederhergestellt.', 'ok');
       });
 
-      // Alle löschen: zweimal tippen (kein Browser-Dialog)
-      var leeren = $('a-leeren'), scharfTimer = null;
+      // Alles löschen: zweimal tippen (kein Browser-Dialog). Entfernt Einträge, Kopfdaten und gemerkten Namen/Art
+      // vom Gerät (localStorage-Schlüssel weg); „Rückgängig“ stellt alles wieder her (15.12.2026).
+      var leeren = $('a-leeren'), scharfTimer = null, zuletztAlles = null;
+      function formularAusStand() {
+        Array.prototype.forEach.call(document.querySelectorAll('#t-kopf [data-k]'), function (el) { el.value = txt(stand.kopf[el.getAttribute('data-k')]); });
+        $('e-name').value = txt(stand.name); $('e-art').value = txt(stand.art);
+      }
+      function etwasGespeichert() {
+        return stand.eintraege.length > 0 || !!stand.name || !!stand.art || Object.keys(stand.kopf).some(function (k) { return txt(stand.kopf[k]).trim() !== ''; });
+      }
+      function leerenZurueck() { leeren.classList.remove('scharf'); leeren.textContent = 'Alles löschen'; }
       leeren.addEventListener('click', function () {
-        if (!stand.eintraege.length) { melden(aMeld, 'Es gibt noch keine Einträge.', ''); return; }
+        if (!etwasGespeichert()) { melden(aMeld, 'Auf diesem Gerät ist nichts gespeichert.', ''); return; }
         if (!leeren.classList.contains('scharf')) {
-          leeren.classList.add('scharf'); leeren.textContent = 'Wirklich alle ' + stand.eintraege.length + ' löschen?';
+          var n = stand.eintraege.length;
+          leeren.classList.add('scharf'); leeren.textContent = n ? 'Wirklich alles löschen (' + n + (n === 1 ? ' Eintrag' : ' Einträge') + ')?' : 'Wirklich alles löschen?';
           clearTimeout(scharfTimer);
-          scharfTimer = setTimeout(function () { leeren.classList.remove('scharf'); leeren.textContent = 'Alle Einträge löschen'; }, 5000);
+          scharfTimer = setTimeout(leerenZurueck, 5000);
           return;
         }
         clearTimeout(scharfTimer);
-        zuletzt = stand.eintraege; stand.eintraege = [];
-        leeren.classList.remove('scharf'); leeren.textContent = 'Alle Einträge löschen';
-        sichern(); zeichnen();
+        zuletztAlles = stand; zuletzt = null;
+        stand = { kopf: {}, eintraege: [], name: '', art: '' };
+        try { window.localStorage.removeItem(C.key); } catch (e) { /* Speicher gesperrt: es liegt nichts */ }
+        leerenZurueck(); formularAusStand(); zeichnen();
         aMeld.className = 'pt-meld';
-        aMeld.innerHTML = 'Alle Einträge gelöscht. <button type="button" id="a-undo">Rückgängig</button>';
+        aMeld.innerHTML = 'Alles auf diesem Gerät gelöscht. <button type="button" id="a-undo">Rückgängig</button>';
         clearTimeout(zuletztTimer);
-        zuletztTimer = setTimeout(function () { zuletzt = null; aMeld.textContent = ''; }, 10000);
+        zuletztTimer = setTimeout(function () { zuletztAlles = null; aMeld.textContent = ''; }, 10000);
       });
 
       // PDF / Drucken: Dateiname über den Seitentitel
