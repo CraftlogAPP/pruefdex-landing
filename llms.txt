@@ -38,7 +38,7 @@ Für Elektro-Handwerk und Prüfdienstleister in Deutschland.
 ## Was PrüfDex nicht ist
 
 - Keine Behörden-App: PrüfDex ist ein privates Produkt von Dexware und steht in keiner Verbindung zu DGUV, Berufsgenossenschaften, AUVA, Arbeitsinspektion, SUVA oder Behörden.
-- PrüfDex gilt für Prüfungen nach deutschem Regelwerk (DGUV Vorschrift 3). In Österreich und der Schweiz gelten eigene Vorschriften (AT: ESV 2012; CH: NIV/VUV).
+- PrüfDex gilt für Prüfungen nach deutschem Regelwerk (DGUV Vorschrift 3). In Österreich und der Schweiz gelten eigene Vorschriften (AT: ESV 2012; CH: VUV Art. 32b).
 - Kein Ersatz für die befähigte Person bzw. Elektrofachkraft: PrüfDex unterstützt ausschließlich bei der Dokumentation und ersetzt keine fachliche Beurteilung. Die fachgerechte Prüfung obliegt der prüfenden, befähigten Person.
 - Kein Messgerät: PrüfDex erzeugt keine eigenen Messwerte; Mess- und Sichtergebnisse gibt die prüfende Person ein.
 - Keine Rechtsberatung: Die Ratgeber von PrüfDex geben die Vorschriften allgemein verständlich wieder und ersetzen keine Rechtsberatung.
