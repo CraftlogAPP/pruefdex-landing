@@ -82,6 +82,12 @@
     footer a:hover{color:var(--ink)}
     footer .langs{flex-basis:100%;gap:0 16px;padding-top:14px;border-top:1px solid var(--border)}
     footer .langs span{color:var(--ink)}
+    .bilder{padding:0 0 56px}
+    .reihe{display:grid;grid-template-columns:1fr 1fr 1fr 1.414fr;gap:20px}
+    .reihe img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--border)}
+    .reihe .blatt img{border-radius:10px;background:#fff}
+    .reihe figcaption{margin-top:12px;font-size:14.5px;font-weight:600;line-height:1.35;color:var(--muted);text-align:center}
+    @media(max-width:820px){.reihe{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 24px;margin:0 -24px;padding:0 24px 10px}.reihe figure{flex:0 0 230px;scroll-snap-align:start}.reihe .blatt{flex-basis:325px}}
   </style>
 </head>
 <body>
@@ -95,6 +101,13 @@
       <div class="cta"><a class="btn" href="https://play.google.com/store/apps/details?id=de.pruefdex.app&amp;hl=ro&amp;referrer=utm_source%3Dpruefdex-landing%26utm_medium%3Dweb%26utm_campaign%3Dro-kopf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z"/></svg>Google Play</a></div>
       <p class="note">Deocamdată, aplicația PrüfDex este destinată firmelor din Germania, Austria și Elveția.</p>
     </div></div>
+
+    <div class="bilder"><div class="wrap"><div class="reihe">
+      <figure><img src="/assets/shots/ro/geraet-440.webp" srcset="/assets/shots/ro/geraet-440.webp 440w, /assets/shots/ro/geraet-660.webp 660w" sizes="(max-width: 820px) 230px, 211px" width="440" height="880" alt="PrüfDex: Etichetă cu cod QR" loading="lazy" decoding="async" /><figcaption>Etichetă cu cod QR</figcaption></figure>
+      <figure><img src="/assets/shots/ro/messwerte-440.webp" srcset="/assets/shots/ro/messwerte-440.webp 440w, /assets/shots/ro/messwerte-660.webp 660w" sizes="(max-width: 820px) 230px, 211px" width="440" height="880" alt="PrüfDex: Măsurători cu semafor" loading="lazy" decoding="async" /><figcaption>Măsurători cu semafor</figcaption></figure>
+      <figure><img src="/assets/shots/ro/fristen-440.webp" srcset="/assets/shots/ro/fristen-440.webp 440w, /assets/shots/ro/fristen-660.webp 660w" sizes="(max-width: 820px) 230px, 211px" width="440" height="880" alt="PrüfDex: Termenele dintr-o privire" loading="lazy" decoding="async" /><figcaption>Termenele dintr-o privire</figcaption></figure>
+      <figure class="blatt"><img src="/assets/shots/ro/bericht-640.webp" srcset="/assets/shots/ro/bericht-640.webp 640w, /assets/shots/ro/bericht-960.webp 960w" sizes="(max-width: 820px) 325px, 298px" width="640" height="905" alt="PrüfDex: Raport în PDF" loading="lazy" decoding="async" /><figcaption>Raport în PDF</figcaption></figure>
+    </div></div></div>
 
     <section id="features" class="soft"><div class="wrap">
       <h2>Ce face PrüfDex</h2>
